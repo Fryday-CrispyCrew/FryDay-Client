@@ -1,3 +1,5 @@
+import useAuthTheme from "../../hooks/useAuthTheme";
+import { StatusBar } from "react-native";
 import React, {useCallback, useEffect, useMemo, useRef, useState} from "react";
 import {
   Platform,
@@ -28,6 +30,7 @@ const FINAL_ALLOWED_REGEX = /^[가-힣a-zA-Z0-9]+$/;
 const NICKNAME_MAX = 10;
 
 export default function NamingScreen({navigation, route}) {
+  const { isDark, colors } = useAuthTheme();
   const {width, height} = useWindowDimensions();
   const isNewUser = route?.params?.isNewUser ?? true;
 
@@ -187,15 +190,16 @@ export default function NamingScreen({navigation, route}) {
   const lottieW = Math.min(width - 40, 520);
 
   return (
-    <SafeAreaView className="flex-1 bg-wt">
+    <SafeAreaView className="flex-1" style={{ backgroundColor: colors.wt }}>
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.wt} />
       <View className="px-5 pt-4">
         <TouchableOpacity
           activeOpacity={0.5}
           onPress={goBackToConsent}
           className="flex-row items-center gap-2 self-start"
         >
-          <NamingArrow />
-          <AppText variant="H3" className="text-bk">
+          <NamingArrow color={colors.bk} />
+          <AppText variant="H3" className="text-bk" style={{ color: colors.bk }}>
             가입하기
           </AppText>
         </TouchableOpacity>
@@ -207,7 +211,7 @@ export default function NamingScreen({navigation, route}) {
           style={{height: LOTTIE_H, width: lottieW, alignSelf: "center"}}
         >
           <LottieView
-            source={require("../../assets/lottie/nickname.json")}
+            source={isDark ? require("../../assets/lottie/nickname-dark.json") : require("../../assets/lottie/nickname.json")}
             autoPlay
             loop
             resizeMode="cover"
@@ -216,7 +220,7 @@ export default function NamingScreen({navigation, route}) {
         </View>
 
         <View className="flex-row justify-between items-start">
-          <AppText variant="M500" className="text-gr500">
+          <AppText variant="M500" className="text-gr500" style={{ color: colors.gr500 }}>
             내 이름은...
           </AppText>
 
@@ -238,22 +242,25 @@ export default function NamingScreen({navigation, route}) {
         <View
           className="bg-wt rounded-2xl px-4 py-4 mt-2"
           style={{
+            backgroundColor: colors.wt,
             width: containerWidth,
             alignSelf: "center",
             borderWidth: 1,
-            borderColor: isError ? "#F97316" : "#E5E7EB",
+            borderColor: isError ? "#F97316" : isDark ? colors.gr100 : "#E5E7EB",
           }}
         >
           <TextInput
             value={draft}
             onChangeText={onChangeNickname}
             placeholder="닉네임을 10자 이내로 입력해 주세요"
-            placeholderTextColor="#BDBDBD"
+            placeholderTextColor={isDark ? colors.gr500 : "#BDBDBD"}
+            keyboardAppearance={isDark ? "dark" : "light"}
             maxLength={NICKNAME_MAX + 1}
             returnKeyType="done"
             onSubmitEditing={onSubmit}
             className="text-[14px] text-bk"
             style={{
+              color: colors.bk,
               minHeight: 22,
               paddingVertical: 0,
               paddingHorizontal: 0,
@@ -269,6 +276,7 @@ export default function NamingScreen({navigation, route}) {
         <TouchableOpacity
           activeOpacity={0.8}
           onPress={onSubmit}
+          style={{ backgroundColor: isValidForButton && !isSubmitting ? (isDark ? colors.or : colors.bk) : colors.gr200 }}
           disabled={!isValidForButton || isSubmitting}
           className={`mt-5 rounded-2xl py-4 items-center ${
             isValidForButton && !isSubmitting ? "bg-bk" : "bg-gr200"
@@ -276,6 +284,7 @@ export default function NamingScreen({navigation, route}) {
         >
           <AppText
             variant="L600"
+            style={{ color: isValidForButton && !isSubmitting ? (isDark ? colors.gr : colors.wt) : colors.gr300 }}
             className={
               isValidForButton && !isSubmitting ? "text-wt" : "text-gr300"
             }

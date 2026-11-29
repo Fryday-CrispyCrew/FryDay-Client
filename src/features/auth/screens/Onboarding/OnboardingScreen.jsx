@@ -1,3 +1,5 @@
+import useAuthTheme from "../../hooks/useAuthTheme";
+import { StatusBar } from "react-native";
 import React, { useMemo, useState, useEffect, useCallback } from "react";
 import {
   View,
@@ -22,9 +24,9 @@ import {
 import { useCompleteOnboardingMutation } from "../../queries/onboarding/useCompleteOnboardingMutation";
 
 const PAGES = [
-  { id: "1", image: require("../../assets/png/tutorial-1.png") },
-  { id: "2", image: require("../../assets/png/tutorial-2.png") },
-  { id: "3", image: require("../../assets/png/tutorial-3.png") },
+  { id: "1", image: require("../../assets/png/tutorial-1.png"), darkImage: require("../../assets/png/tutorial-dark-1.png") },
+  { id: "2", image: require("../../assets/png/tutorial-2.png"), darkImage: require("../../assets/png/tutorial-dark-2.png") },
+  { id: "3", image: require("../../assets/png/tutorial-3.png"), darkImage: require("../../assets/png/tutorial-dark-3.png") },
 ];
 
 function getRootNav(navigation) {
@@ -34,6 +36,7 @@ function getRootNav(navigation) {
 }
 
 export default function OnboardingScreen({ navigation }) {
+  const { isDark, colors: theme } = useAuthTheme();
   const { width, height } = useWindowDimensions();
   const [idx, setIdx] = useState(0);
 
@@ -112,12 +115,14 @@ export default function OnboardingScreen({ navigation }) {
   return (
     <SafeAreaView
       edges={Platform.OS === "android" ? ["bottom"] : []}
-      className="flex-1 bg-wt"
+      className="flex-1"
+      style={{ backgroundColor: theme.wt }}
     >
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={theme.wt} />
       <GestureDetector gesture={gesture}>
         <View style={{ flex: 1, backgroundColor: "#4E4D4C" }}>
           <Image
-            source={page.image}
+            source={isDark ? page.darkImage : page.image}
             style={{
               width: "100%",
               height: "100%",
