@@ -2,6 +2,8 @@ import { useThemeColors } from "../../../../shared/styles/theme";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
     TextInput,
+    Image,
+    useColorScheme,
     TouchableOpacity,
     View,
     KeyboardAvoidingView,
@@ -36,6 +38,7 @@ import LottieView from "lottie-react-native";
 
 export default function EditProfile({ navigation }) {
   const colors = useThemeColors();
+  const isDark = useColorScheme() === "dark";
     const { width, height } = useWindowDimensions();
     const { logout, deleteAccount } = useAccountActions(navigation);
 
@@ -382,12 +385,20 @@ export default function EditProfile({ navigation }) {
                     }}
                     pointerEvents="auto"
                 >
+                    {isDark ? (
+                        <Image
+                            source={require("../../../../shared/assets/png/Loading_dark.png")}
+                            resizeMode="contain"
+                            style={{ width: 220, height: 220 }}
+                        />
+                    ) : (
                     <LottieView
                         source={require("../../assets/lottie/loading.json")}
                         autoPlay
                         loop
                         style={{ width: "100%", height: "100%" }}
                     />
+                    )}
                 </View>
 
             ) : null}

@@ -1,16 +1,17 @@
 import React from "react";
-import { View, Image, StatusBar } from "react-native";
+import { useColorScheme, View, Image, StatusBar } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AppText from "../components/AppText";
 
 export default function ServerMaintenanceScreen() {
+  const isDark = useColorScheme() === "dark";
   return (
     <SafeAreaView className="flex-1 bg-wt" edges={["top"]}>
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
 
       <View className="flex-1 items-center justify-center px-5">
         <Image
-          source={require("../assets/png/Error.png")}
+          source={isDark ? require("../assets/png/Error_dark.png") : require("../assets/png/Error.png")}
           style={{
             width: 260,
             height: 260,
