@@ -39,7 +39,9 @@ module.exports = {
         "body-s": makeType(10),
       },
       colors: {
-        ...colors,
+        ...Object.fromEntries(Object.entries(colors).map(([key, value]) => [
+          key, value.startsWith("#") ? `rgb(var(--color-${key}) / <alpha-value>)` : `var(--color-${key})`,
+        ])),
         dark: darkColors,
       },
       borderRadius: {

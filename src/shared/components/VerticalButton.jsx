@@ -1,3 +1,4 @@
+import { useThemeColors } from "../styles/theme";
 import React from "react";
 import { TouchableOpacity, View } from "react-native";
 import AppText from "./AppText";
@@ -22,6 +23,7 @@ export default function VerticalButton({
   disabled = false,
   style,
 }) {
+  const colors = useThemeColors();
   const isPrimary = variant === "primary";
 
   const bg = isPrimary ? colors.or : colors.gr;
