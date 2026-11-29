@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../../../shared/styles/theme";
 import React, { useRef } from "react";
 import { View } from "react-native";
 import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
@@ -12,6 +13,7 @@ export default function MemoSection({
   isFocused,
   setIsFocused,
 }) {
+  const colors = useThemeColors();
   const [localValue, setLocalValue] = React.useState(value ?? "");
   const lastEmittedRef = useRef(value ?? "");
 

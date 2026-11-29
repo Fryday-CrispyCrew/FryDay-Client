@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../../shared/styles/theme";
 import React from "react";
 import { TouchableOpacity, View } from "react-native";
 import ChevronIcon from "../../../../shared/components/ChevronIcon";
@@ -14,6 +15,7 @@ export default function CreateTodoSection({
   setIsTitleFocused,
   handleClearText, selectedColor,
 }) {
+  const colors = useThemeColors();
   return (
     <View className="flex-row items-center pb-4">
       <TitleInputSection

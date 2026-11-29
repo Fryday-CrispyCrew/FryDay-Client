@@ -1,3 +1,4 @@
+import { useThemeColors, useThemeStyles } from "../../../../shared/styles/theme";
 import React, {useCallback, useMemo} from "react";
 import {View, Text, TouchableOpacity, Platform, StyleSheet} from "react-native";
 import DateTimePicker, {
@@ -37,6 +38,8 @@ export default function AlarmTimeSettingSection({
   // parent control
   onClosePanel, // 예: () => setSelectedToolKey(null)
 }) {
+  const colors = useThemeColors();
+  const styles = useThemeStyles(baseStyles);
   const openModal = useModalStore((s) => s.open);
   const hhmm = useMemo(() => {
     const h = String(alarmDraftDate.getHours()).padStart(2, "0");
@@ -246,7 +249,7 @@ export default function AlarmTimeSettingSection({
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   box: {
     borderRadius: 16,
     backgroundColor: "#F0F0F0",

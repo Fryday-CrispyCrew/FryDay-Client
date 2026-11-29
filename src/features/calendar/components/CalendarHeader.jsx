@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import {View, TouchableOpacity} from "react-native";
 import AppText from "../../../shared/components/AppText";
 
@@ -16,6 +17,7 @@ export default function CalendarHeader({
   navigation,
   onPressYearMonth,
 }) {
+  const colors = useThemeColors();
   const today = dayjs().startOf("day");
 
   const isInSameMonth =

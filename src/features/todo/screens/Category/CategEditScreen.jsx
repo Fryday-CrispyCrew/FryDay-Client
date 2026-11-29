@@ -1,3 +1,4 @@
+import { useThemeStyles } from "../../../../shared/styles/theme";
 import React, { useMemo, useState } from "react";
 import {
   View,
@@ -52,6 +53,7 @@ const COLOR_CODE_MAP = {
 };
 
 export default function CategEditScreen({ navigation, route }) {
+  const styles = useThemeStyles(baseStyles);
   const mode = route?.params?.mode ?? "create";
   const editingCategory = route?.params?.category ?? null;
   const categoryCount = route?.params?.categoryCount ?? 0;
@@ -379,7 +381,7 @@ export default function CategEditScreen({ navigation, route }) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   flex: { flex: 1 },
   safe: {
     flex: 1,

@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../../../shared/styles/theme";
 import React from "react";
 import { TouchableOpacity, View } from "react-native";
 import ChevronIcon from "../../../../../shared/components/ChevronIcon";
@@ -21,6 +22,7 @@ export default function EditToolsRow({
   disabled,
   selectedColor,
 }) {
+  const colors = useThemeColors();
   return (
     <View className="mt-4 mb-4 flex-row items-center justify-between">
       <View className="flex-row items-center gap-4">

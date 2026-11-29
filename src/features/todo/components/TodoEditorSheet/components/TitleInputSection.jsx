@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../../../shared/styles/theme";
 import React from "react";
 import { TouchableOpacity, View } from "react-native";
 import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
@@ -19,6 +20,7 @@ function InputBase({
                      editable = true,
                      onLimitPress,
                    }) {
+  const colors = useThemeColors();
   return (
     <BottomSheetTextInput
       ref={inputRef}
@@ -74,6 +76,7 @@ export default function TitleInputSection({
   editable = true,
   maxLength = 40,
 }) {
+  const colors = useThemeColors();
   const [localValue, setLocalValue] = React.useState(value ?? "");
   const lastEmittedRef = React.useRef(value ?? "");
 
