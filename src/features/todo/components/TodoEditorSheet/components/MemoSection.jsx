@@ -40,7 +40,7 @@ export default function MemoSection({
 
   return (
     <View
-      className="rounded-2xl rounded-t-none bg-[#FAFAFA] px-4 py-3 border border-gr100 border-t-0">
+      className="rounded-2xl rounded-t-none bg-wt px-4 py-3 border border-gr100 border-t-0">
       <BottomSheetTextInput
 
         ref={memoInputRef}
@@ -48,7 +48,7 @@ export default function MemoSection({
         onChangeText={handleChangeText}
         maxLength={101}
         placeholder="기억해야 할 메모를 입력해 주세요."
-        placeholderTextColor="#C6C6C6"
+        placeholderTextColor={colors.gr300}
         multiline
         blurOnSubmit={false}
         scrollEnabled

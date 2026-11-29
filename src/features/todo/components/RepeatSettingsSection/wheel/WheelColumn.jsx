@@ -1,3 +1,5 @@
+import colors from "../../../../../shared/styles/colors";
+import { useThemeColors, useThemeStyles } from "../../../../../shared/styles/theme";
 // src/shared/components/wheels/WheelColumn.jsx
 import React, {useCallback, useEffect, useRef} from "react";
 import {View, Text, FlatList, StyleSheet} from "react-native";
@@ -17,6 +19,8 @@ export default function WheelColumn({
   textStyle,
   containerStyle, isDisabled,
 }) {
+  const colors = useThemeColors();
+  const styles = useThemeStyles(baseStyles);
   const ref = useRef(null);
   const padding = Math.floor(visibleCount / 2) * itemHeight;
 
@@ -90,7 +94,7 @@ export default function WheelColumn({
                             textStyle,
                             isActive && styles.textActive,
                             isActive && activeTextStyle,
-                            disabled && { color: "#C4C4C3" },
+                            disabled && { color: colors.gr300 },
                         ]}
                     >
                         {renderLabel(item)}
@@ -108,15 +112,15 @@ export default function WheelColumn({
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   col: {
     flex: 1,
-    backgroundColor: "#F6F6F6",
+    backgroundColor: colors.gr,
     overflow: "hidden",
   },
   item: {alignItems: "center", justifyContent: "center"},
-  text: {fontSize: 13, color: "#5D5E60"},
-  textActive: {color: "#FF5722", fontWeight: "600"},
+  text: {fontSize: 13, color: colors.gr700},
+  textActive: {color: colors.or, fontWeight: "600"},
   centerHighlight: {
     position: "absolute",
     left: 0,

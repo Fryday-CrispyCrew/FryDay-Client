@@ -252,7 +252,9 @@ export default function AlarmTimeSettingSection({
 const baseStyles = StyleSheet.create({
   box: {
     borderRadius: 16,
-    backgroundColor: "#F0F0F0",
+    backgroundColor: colors.gr,
+    borderWidth: 1,
+    borderColor: colors.gr100,
     overflow: "hidden",
   },
 
@@ -295,7 +297,7 @@ const baseStyles = StyleSheet.create({
 
   divider: {
     height: 1,
-    backgroundColor: "#E6E6E6",
+    backgroundColor: colors.gr100,
   },
 
   pickButton: {

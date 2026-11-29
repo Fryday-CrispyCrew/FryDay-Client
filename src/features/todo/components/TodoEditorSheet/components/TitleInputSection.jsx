@@ -28,7 +28,7 @@ function InputBase({
       onChangeText={onChangeText}
       onSubmitEditing={onSubmitEditing}
       placeholder={placeholder}
-      placeholderTextColor="#C6C6C6"
+      placeholderTextColor={colors.gr300}
       maxLength={maxLength+1}
       onKeyPress={({ nativeEvent }) => {
         if (
@@ -113,15 +113,15 @@ export default function TitleInputSection({
 
   const wrapperClass =
     mode === "create"
-      ? "flex-1 rounded-2xl bg-[#FAFAFA] px-4 h-[44px] justify-center border border-gr100 relative"
-      : `rounded-2xl bg-[#FAFAFA] px-4 h-[44px] justify-center border border-gr100 relative ${
+      ? "flex-1 rounded-2xl bg-wt px-4 h-[44px] justify-center border border-gr100 relative"
+      : `rounded-2xl bg-wt px-4 h-[44px] justify-center border border-gr100 relative ${
           isMemoOpen ? "rounded-b-none" : ""
         }`;
 
   return (
     <View
       className={wrapperClass}
-      style={isFocused ? { borderColor: "#EAEAEA" } : null}
+      style={isFocused ? { borderColor: colors.gr100 } : null}
     >
       <View pointerEvents={editable ? "auto" : "none"}>
         <InputBase
