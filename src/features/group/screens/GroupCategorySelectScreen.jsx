@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -15,6 +16,7 @@ import colors from "../../../shared/styles/colors";
 import { useCategoriesQuery } from "../../todo/queries/category/useCategoriesQuery";
 
 export default function GroupCategorySelectScreen() {
+  const colors = useThemeColors();
   const navigation = useNavigation();
   const route = useRoute();
 

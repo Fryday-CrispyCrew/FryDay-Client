@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React from "react";
 import { TouchableOpacity, View } from "react-native";
 import AppText from "../../../shared/components/AppText";
@@ -30,6 +31,7 @@ export default function GroupMemberCell({
   onPressReaction,
   onPressGraphic,
 }) {
+  const colors = useThemeColors();
   return (
     <View style={{ alignItems: "center", paddingVertical: 20, paddingHorizontal: 6, minWidth: 0 }}>
       {/* 그래픽 슬롯 (tap 하면 해당 멤버 공개 투두 화면으로) */}

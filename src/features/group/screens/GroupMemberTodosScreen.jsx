@@ -1,3 +1,5 @@
+import useTodoLottie from "../../todo/lib/useTodoLottie";
+import { useThemeColors } from "../../../shared/styles/theme";
 import React, { useEffect, useMemo, useState } from "react";
 import { Pressable, RefreshControl, ScrollView, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -25,6 +27,7 @@ import colors from "../../../shared/styles/colors";
  * - Body: 캐릭터/그래픽 슬롯 + 말풍선 + 카테고리 섹션들 (읽기 전용)
  */
 export default function GroupMemberTodosScreen() {
+  const colors = useThemeColors();
   const navigation = useNavigation();
   const route = useRoute();
 
@@ -38,6 +41,7 @@ export default function GroupMemberTodosScreen() {
   );
   const characterStatus = query.data?.characterStatus;
   const lottieKey = getLottieKeyFromStatus(characterStatus?.status);
+  const lottieSource = useTodoLottie(lottieKey);
   const canShowData = query.isSuccess;
   const [bubbleText, setBubbleText] = useState("");
 
@@ -110,7 +114,7 @@ export default function GroupMemberTodosScreen() {
                 {lottieKey && (
                   <LottieView
                     key={`${memberId}:${lottieKey}`}
-                    source={TodoLottie[lottieKey]}
+                    source={lottieSource}
                     autoPlay
                     loop={false}
                     style={{ position: "absolute", width: "100%", height: "100%" }}
@@ -182,6 +186,7 @@ function HomeStyleBubble({ text }) {
  * 남의 투두라 disabled 체크박스만 (탭 불가).
  */
 function CategorySection({ section, isFirst }) {
+  const colors = useThemeColors();
   const [open, setOpen] = useState(true);
   const color = section?.color ?? colors.or;
 

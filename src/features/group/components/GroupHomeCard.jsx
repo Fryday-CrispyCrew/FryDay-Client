@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React from "react";
 import { Image, TouchableOpacity, View } from "react-native";
 import AppText from "../../../shared/components/AppText";
@@ -28,6 +29,7 @@ export default function GroupHomeCard({
   illustration,
   onPress,
 }) {
+  const colors = useThemeColors();
   return (
     <TouchableOpacity
       activeOpacity={0.7}

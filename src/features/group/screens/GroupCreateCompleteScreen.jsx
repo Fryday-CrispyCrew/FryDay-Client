@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React, { useMemo } from "react";
 import {
   Share,
@@ -19,6 +20,7 @@ import { logInviteShare } from "../../../shared/lib/analytics";
 import characterLottie from "../assets/lottie/character.json";
 
 export default function GroupCreateCompleteScreen() {
+  const colors = useThemeColors();
   const navigation = useNavigation();
   const route = useRoute();
   const { width } = useWindowDimensions();

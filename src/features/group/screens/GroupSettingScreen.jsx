@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React, { useMemo, useRef, useState } from "react";
 import { ScrollView, Share, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -28,6 +29,7 @@ const GROUP_MAX_MEMBERS = 10;
  *
  */
 export default function GroupSettingScreen() {
+  const colors = useThemeColors();
   const navigation = useNavigation();
   const route = useRoute();
   const openModal = useModalStore((s) => s.open);

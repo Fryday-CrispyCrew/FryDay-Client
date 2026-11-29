@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React from "react";
 import { Pressable, View } from "react-native";
 import colors from "../../../shared/styles/colors";
@@ -11,6 +12,7 @@ import colors from "../../../shared/styles/colors";
  * @prop {boolean} disabled
  */
 export default function SettingToggle({ value, onToggle, disabled = false }) {
+  const colors = useThemeColors();
   return (
     <Pressable
       onPress={() => {

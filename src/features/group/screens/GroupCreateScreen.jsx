@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React, { useMemo, useState } from "react";
 import {
   InteractionManager,
@@ -24,6 +25,7 @@ import characterLottie from "../assets/lottie/character.json";
 const GROUP_NAME_MAX = 10;
 
 export default function GroupCreateScreen() {
+  const colors = useThemeColors();
   const navigation = useNavigation();
   const { width } = useWindowDimensions();
   const openModal = useModalStore((s) => s.open);

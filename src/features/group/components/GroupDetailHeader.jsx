@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React from "react";
 import { TouchableOpacity, View } from "react-native";
 import AppText from "../../../shared/components/AppText";
@@ -22,6 +23,7 @@ export default function GroupDetailHeader({
   onBackPress,
   onMenuPress,
 }) {
+  const colors = useThemeColors();
   return (
     <View
       style={{
@@ -90,9 +92,9 @@ export default function GroupDetailHeader({
           justifyContent: "space-between",
         }}
       >
-        <View style={dot} />
-        <View style={dot} />
-        <View style={dot} />
+        <View style={[dot, { backgroundColor: colors.bk }]} />
+        <View style={[dot, { backgroundColor: colors.bk }]} />
+        <View style={[dot, { backgroundColor: colors.bk }]} />
       </TouchableOpacity>
     </View>
   );
