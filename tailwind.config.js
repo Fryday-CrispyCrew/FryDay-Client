@@ -11,6 +11,7 @@ const makeType = (size) => [
 ];
 
 const colors = require("./src/shared/styles/colors"); // 경로는 네 구조에 맞게
+const darkColors = require("./src/shared/styles/darkColors");
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -37,7 +38,10 @@ module.exports = {
         "body-m": makeType(12),
         "body-s": makeType(10),
       },
-      colors,
+      colors: {
+        ...colors,
+        dark: darkColors,
+      },
       borderRadius: {
         // Radius System
         chip: 24, // Chip / Badge
