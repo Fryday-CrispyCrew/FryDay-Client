@@ -7,7 +7,6 @@ import { Gesture, GestureDetector } from "react-native-gesture-handler";
 
 import BorderButton from "../../../../shared/components/BorderButton";
 import CloseIcon from "../../../../shared/assets/svg/Clear.svg";
-import colors from "../../../../shared/styles/colors";
 
 const PAGES = [
   { id: "1", image: require("../../assets/png/tutorial-1.png"), darkImage: require("../../assets/png/tutorial-dark-1.png") },
@@ -102,8 +101,8 @@ export default function OnboardingReviewScreen({ navigation }) {
             <BorderButton
               textVariant="L600"
               text={isLast ? "시작하기" : "그만보기"}
-              textColor={colors.wt}
-              borderColor={colors.wt}
+              textColor={theme.wt}
+              borderColor={theme.wt}
               onPress={onClose}
             />
           </View>

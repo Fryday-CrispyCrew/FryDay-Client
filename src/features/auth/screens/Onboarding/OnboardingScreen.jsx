@@ -15,7 +15,6 @@ import analytics from "@react-native-firebase/analytics";
 import BorderButton from "../../../../shared/components/BorderButton";
 import CloseIcon from "../../../../shared/assets/svg/Clear.svg";
 import { Platform } from "react-native";
-import colors from "../../../../shared/styles/colors";
 
 import {
   ONBOARDING_STEP,
@@ -144,8 +143,8 @@ export default function OnboardingScreen({ navigation }) {
               <BorderButton
                 textVariant="L600"
                 text={isLast ? "시작하기" : "스킵하기"}
-                textColor={colors.wt}
-                borderColor={colors.wt}
+                textColor={theme.wt}
+                borderColor={theme.wt}
                 onPress={onDone}
               />
             </View>
