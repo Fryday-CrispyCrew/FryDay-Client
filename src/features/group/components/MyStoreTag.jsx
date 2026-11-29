@@ -1,10 +1,10 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React from "react";
 import { View } from "react-native";
 import AppText from "../../../shared/components/AppText";
 import DottedRound from "../assets/svg/dotted-round.svg";
 
 const RADIUS = 12;
-const DARK_BG = "rgba(20, 19, 18, 0.5)"; // gray-scale-transparency-text-50
 
 // 크기 & 여백
 const OUTER_PAD_H = 5;
@@ -21,10 +21,11 @@ const TEXT_BOTTOM = 10;
  * - 텍스트: M600 12px WT, 포켓 하단 근처에 위치 (상단 여백을 크게)
  */
 export default function MyStoreTag({ label = "내 가게" }) {
+  const colors = useThemeColors();
   return (
     <View
       style={{
-        backgroundColor: DARK_BG,
+        backgroundColor: colors.bk50,
         borderBottomLeftRadius: RADIUS,
         borderBottomRightRadius: RADIUS,
         paddingHorizontal: OUTER_PAD_H,
@@ -45,6 +46,7 @@ export default function MyStoreTag({ label = "내 가게" }) {
       >
         {/* 점선 pocket outline (정사각 SVG 를 가로세로 개별 stretch) */}
         <DottedRound
+          color={colors.wt}
           width={INNER_W}
           height={INNER_H}
           preserveAspectRatio="none"
@@ -54,7 +56,7 @@ export default function MyStoreTag({ label = "내 가게" }) {
         <AppText
           variant="M600"
           style={{
-            color: "#FAFAFA",
+            color: colors.wt,
             fontSize: 12,
             lineHeight: 18,
             letterSpacing: 0.144,
