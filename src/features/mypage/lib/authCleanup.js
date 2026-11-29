@@ -1,3 +1,4 @@
+import { THEME_PREFERENCE_KEY } from "../../../shared/styles/themePreference";
 import * as SecureStore from "expo-secure-store";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { STEP_KEY } from "../../../shared/constants/onboardingStep";
@@ -7,7 +8,8 @@ import { clearAnalyticsUserId, resetAnalyticsData } from "../../../shared/lib/an
 export async function clearForLogout() {
   clearAnalyticsUserId();
   try {
-    await AsyncStorage.clear();
+    const keys = await AsyncStorage.getAllKeys();
+    await AsyncStorage.multiRemove(keys.filter((key) => key !== THEME_PREFERENCE_KEY));
   } catch {}
   await Promise.allSettled([
     SecureStore.deleteItemAsync("accessToken"),
