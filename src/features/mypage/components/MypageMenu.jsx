@@ -12,6 +12,7 @@ export default function MyPageMenu({
                                        onPress,
                                        rightText,
                                        hideArrow = false,
+                                       showDivider = false,
                                    }) {
   const colors = useThemeColors();
     const navigation = useNavigation();
@@ -28,6 +29,7 @@ export default function MyPageMenu({
             onPress={handlePress}
             activeOpacity={0.5}
             disabled={disabled}
+            style={showDivider ? { borderBottomWidth: 1, borderBottomColor: colors.gr100 } : undefined}
         >
             <View className="h-12 py-3 flex-row justify-between items-center">
                 <AppText variant="L500" className="text-gr700">
