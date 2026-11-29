@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import { TouchableOpacity, View } from "react-native";
 import AppText from "../../../shared/components/AppText";
 import { useNavigation } from "@react-navigation/native";
@@ -12,6 +13,7 @@ export default function MyPageMenu({
                                        rightText,
                                        hideArrow = false,
                                    }) {
+  const colors = useThemeColors();
     const navigation = useNavigation();
 
     const handlePress = () => {

@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import { View, TouchableOpacity } from "react-native";
 import ChevronIcon from "../../../shared/components/ChevronIcon";
 import AppText from "../../../shared/components/AppText";
@@ -13,8 +14,9 @@ export default function AccountReportCard({
                                             onPressAccount,
                                             onPressReport,
                                           }) {
+  const colors = useThemeColors();
   return (
-    <View className="bg-white rounded-2xl">
+    <View className="rounded-2xl" style={{ backgroundColor: colors.wt }}>
       <TouchableOpacity
         onPress={onPressAccount}
         className="flex-row items-center justify-between px-5 py-4"
@@ -26,7 +28,7 @@ export default function AccountReportCard({
       </TouchableOpacity>
 
       <View className="px-5">
-        <Dotted width="100%" height={1} preserveAspectRatio="none" />
+        <Dotted color={colors.gr100} width="100%" height={1} preserveAspectRatio="none" />
       </View>
 
 

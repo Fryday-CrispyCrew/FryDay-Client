@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../../shared/styles/theme";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
     TextInput,
@@ -34,6 +35,7 @@ const NICKNAME_MAX = 10;
 import LottieView from "lottie-react-native";
 
 export default function EditProfile({ navigation }) {
+  const colors = useThemeColors();
     const { width, height } = useWindowDimensions();
     const { logout, deleteAccount } = useAccountActions(navigation);
 

@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React from "react";
 import { View, TouchableOpacity } from "react-native";
 import dayjs from "dayjs";
@@ -13,6 +14,7 @@ export default function ReportHeader({
   onToday,
   onPressYearMonth,
 }) {
+  const colors = useThemeColors();
   const date = dayjs(currentDate);
   return (
     <View
