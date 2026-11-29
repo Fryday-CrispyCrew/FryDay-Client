@@ -127,7 +127,7 @@ export default function GroupNameEditScreen() {
                 paddingHorizontal: 16,
                 paddingVertical: 0,
                 borderWidth: 1,
-                borderColor: isError ? "#F97316" : "#E5E7EB",
+                borderColor: isError ? colors.or : colors.gr100,
                 justifyContent: "center",
               }}
             >

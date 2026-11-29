@@ -221,7 +221,7 @@ export default function CategEditScreen({ navigation, route }) {
             이름
           </AppText>
 
-          <View className="mt-3 h-12 flex-row items-center rounded-2xl bg-white px-3">
+          <View className="mt-3 h-12 flex-row items-center rounded-2xl bg-wt border border-gr100 px-3">
             <TextInput
               value={name}
               onChangeText={onChangeName}
