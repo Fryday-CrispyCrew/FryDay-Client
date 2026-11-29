@@ -174,7 +174,7 @@ function BarChart({ data }) {
   };
 
     return (
-        <View className="h-64" style={{ width: cardWidth }}>
+        <View style={{ width: cardWidth, height: plotTop + plotHeight + 16 + 44 + 12 }}>
             <GridLayer count={data.length} cardWidth={cardWidth} />
 
             <View
@@ -214,7 +214,7 @@ function BarChart({ data }) {
                     height: 44,
                     left: plotLeft,
                     right: plotRightPadding,
-                    bottom: 12,
+                    top: plotTop + plotHeight + 16,
                     alignItems: 'center',
                     justifyContent: 'center',
                 }}
@@ -225,7 +225,7 @@ function BarChart({ data }) {
                             <AppText
                                 variant={allZeroSF ? 'S500' : d.isBestRate ? 'S700' : 'S500'}
                                 className={allZeroSF ? 'text-gr500' : d.isBestRate ? 'text-or' : 'text-gr500'}
-                                style={{ textAlign: 'center' }}
+                                style={{ textAlign: 'center', transform: [{ translateY: d.name.length <= 4 ? -8 : 0 }] }}
                             >
                                 {splitCategoryName(d.name)}
                             </AppText>
@@ -297,7 +297,7 @@ function LineChart({ data }) {
     };
 
     return (
-        <View className="h-64" style={{ width: cardWidth }}>
+        <View style={{ width: cardWidth, height: plotTop + plotHeight + 16 + 44 + 12 }}>
             <GridLayer count={data.length} cardWidth={cardWidth} />
 
             <View
@@ -360,14 +360,14 @@ function LineChart({ data }) {
                     height: 44,
                     left: plotLeft,
                     right: plotRightPadding,
-                    bottom: 10,
+                    top: plotTop + plotHeight + 16,
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
             >
                 {data.map((d, i) => (
                     <View key={`${d.name}-label2-${i}`} style={{ flex: 1, alignItems: 'center' }}>
-                        <AppText variant={labelVariant(d)} className={labelClass(d)} style={{ textAlign: 'center' }}>
+                        <AppText variant={labelVariant(d)} className={labelClass(d)} style={{ textAlign: 'center', transform: [{ translateY: d.name.length <= 4 ? -8 : 0 }] }}>
                             {splitCategoryName(d.name)}
                         </AppText>
                     </View>

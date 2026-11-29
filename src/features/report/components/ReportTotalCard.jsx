@@ -77,13 +77,13 @@ export default function ReportTotalCard({ type, count }) {
             }}
         >
             <View className="px-5 pt-4 z-10">
-                <AppText variant="M600" className={`${titleColor} leading-4`} style={type === "total" ? { color: "#FAFAFA" } : undefined}>
+                <AppText variant="M600" className={`${titleColor} leading-4`} style={type === "total" ? { color: "#FAFAFA" } : isDark ? { color: colors.gr500 } : undefined}>
                     {title}
                 </AppText>
             </View>
 
             <View className="absolute left-5 bottom-5 z-10">
-                <AppText variant="H2" className={valueColor} style={type === "total" ? { color: "#FAFAFA" } : undefined}>
+                <AppText variant="H2" className={valueColor} style={type === "total" ? { color: "#FAFAFA" } : isDark ? { color: colors.gr500 } : undefined}>
                     {formatCount(count)}
                 </AppText>
             </View>
