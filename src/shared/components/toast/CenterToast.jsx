@@ -1,6 +1,7 @@
 // src/shared/components/toast/CenterToast.jsx
 import React, {useCallback, useEffect, useRef, useState} from "react";
-import {Animated, StyleSheet, Text, View} from "react-native";
+import {Animated, StyleSheet, Text, View, useColorScheme} from "react-native";
+import darkColors from "../../styles/darkColors";
 import colors from "../../styles/colors";
 
 /**
@@ -15,7 +16,15 @@ export const toast = {
   },
 };
 
+// Custom toast content must use this component so stored React nodes also
+// update their foreground when the system theme changes while visible.
+export function ToastText({ style, ...props }) {
+  const isDark = useColorScheme() === "dark";
+  return <Text {...props} style={[toastTextStyle, style, { color: isDark ? darkColors.gr : colors.wt }]} />;
+}
+
 export function CenterToast({visible, message, position = "center", style}) {
+  const isDark = useColorScheme() === "dark";
   const opacity = useRef(new Animated.Value(0)).current;
   const translateY = useRef(new Animated.Value(6)).current;
 
@@ -54,10 +63,10 @@ export function CenterToast({visible, message, position = "center", style}) {
       style={[styles.overlay, getPositionStyle(position), style]}
     >
       <Animated.View
-        style={[styles.bubble, {opacity, transform: [{translateY}]}]}
+        style={[styles.bubble, isDark && {backgroundColor: darkColors.text}, {opacity, transform: [{translateY}]}]}
       >
         {typeof message === "string" || typeof message === "number" ? (
-          <Text style={styles.text}>{message}</Text>
+          <ToastText>{message}</ToastText>
         ) : (
           message /* React node (e.g. 이름 truncate + 접미사 조합) */
         )}
