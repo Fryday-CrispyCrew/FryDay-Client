@@ -4,7 +4,6 @@ import AppText from "../../../shared/components/AppText";
 
 import MonthLightButton from "../assets/svg/Month.svg";
 import WeeklyLightButton from "../assets/svg/Weekly.svg";
-import MonthDarkButton from "../assets/svg/Month_dark.svg";
 import WeeklyDarkButton from "../assets/svg/Weekly_dark.svg";
 import dayjs from "dayjs";
 import BorderButton from "../../../shared/components/BorderButton";
@@ -20,7 +19,7 @@ export default function CalendarHeader({
 }) {
   const colors = useThemeColors();
   const isDark = useColorScheme() === "dark";
-  const MonthButton = isDark ? MonthDarkButton : MonthLightButton;
+  const MonthButton = MonthLightButton;
   const WeeklyButton = isDark ? WeeklyDarkButton : WeeklyLightButton;
   const today = dayjs().startOf("day");
 
