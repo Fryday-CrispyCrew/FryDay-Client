@@ -6,7 +6,7 @@ const makeType = (size) => [
   size,
   {
     // lineHeight: size * 1.5, // 150%
-    letterSpacing: size * 0.012, // 1.2%
+    letterSpacing: 0,
   },
 ];
 

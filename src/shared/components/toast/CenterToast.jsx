@@ -140,7 +140,7 @@ export const toastTextStyle = {
   fontFamily: "Pretendard-Medium",
   fontSize: 12,
   lineHeight: 21,
-  letterSpacing: -0.2,
+  letterSpacing: 0,
   color: colors.wt,
 };
 
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
     fontFamily: "Pretendard-Medium",
     fontSize: 12,
     lineHeight: 21,
-    letterSpacing: -0.2,
+    letterSpacing: 0,
     color: colors.wt,
   },
 });

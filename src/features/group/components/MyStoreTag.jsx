@@ -59,7 +59,7 @@ export default function MyStoreTag({ label = "내 가게" }) {
             color: colors.wt,
             fontSize: 12,
             lineHeight: 18,
-            letterSpacing: 0.144,
+            letterSpacing: 0,
           }}
         >
           {label}
