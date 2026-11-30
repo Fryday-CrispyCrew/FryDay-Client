@@ -79,7 +79,7 @@ export default function GroupReactionButton({
         hitSlop={4}
         accessibilityRole="button"
         accessibilityState={{ disabled }}
-        style={[styles.button, isDark && { backgroundColor: colors.gr, borderColor: colors.gr100 }, disabled && styles.disabledButton]}
+        style={[styles.button, isDark && { backgroundColor: colors.gr, borderColor: colors.wt }, disabled && styles.disabledButton]}
       >
         <View
           style={{
