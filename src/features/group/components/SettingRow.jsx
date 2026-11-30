@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React from "react";
 import { Pressable, View } from "react-native";
 import AppText from "../../../shared/components/AppText";
@@ -23,6 +24,7 @@ export default function SettingRow({
   showChevron = false,
   onPress,
 }) {
+  const colors = useThemeColors();
   const content = (
     <View
       style={{

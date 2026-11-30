@@ -1,3 +1,4 @@
+import { useThemeStyles } from "../../../../shared/styles/theme";
 // src/features/todo/screens/Category/components/CategoryItem.jsx
 import React from "react";
 import {View, StyleSheet, TouchableOpacity} from "react-native";
@@ -6,6 +7,7 @@ import DragHandleIcon from "../../assets/svg/DragHandle.svg";
 import colors from "../../../../shared/styles/colors";
 
 export default function CategoryItem({item, onLongPressDrag, isActive}) {
+  const styles = useThemeStyles(baseStyles);
   return (
     <View style={[styles.row, isActive && styles.rowActive]}>
       {/* Drag Handle */}
@@ -29,7 +31,7 @@ export default function CategoryItem({item, onLongPressDrag, isActive}) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   row: {
     // height: 44,
     flexDirection: "row",

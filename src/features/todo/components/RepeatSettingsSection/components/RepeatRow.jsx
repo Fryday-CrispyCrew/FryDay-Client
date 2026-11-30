@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../../../shared/styles/theme";
 import React from "react";
 import { TouchableOpacity, View } from "react-native";
 import AppText from "../../../../../shared/components/AppText";
@@ -5,6 +6,7 @@ import ChevronIcon from "../../../../../shared/components/ChevronIcon";
 import colors from "../../../../../shared/styles/colors";
 
 export default function RepeatRow({ label, value, isOpen = false, onPress }) {
+  const colors = useThemeColors();
   return (
     <TouchableOpacity
       activeOpacity={0.8}

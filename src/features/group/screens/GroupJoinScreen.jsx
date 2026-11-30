@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   InteractionManager,
@@ -23,6 +24,7 @@ import characterLottie from "../assets/lottie/character.json";
 import { GROUP_CODE_LENGTH, normalizeGroupCode } from "../lib/groupInviteLink";
 
 export default function GroupJoinScreen() {
+  const colors = useThemeColors();
   const navigation = useNavigation();
   const route = useRoute();
   const { width } = useWindowDimensions();
@@ -225,7 +227,7 @@ export default function GroupJoinScreen() {
               paddingHorizontal: 16,
               paddingVertical: 0,
               borderWidth: 1,
-              borderColor: isError ? "#F97316" : "#E5E7EB",
+              borderColor: isError ? colors.or : colors.gr100,
               flexDirection: "row",
               alignItems: "center",
               justifyContent: "space-between",

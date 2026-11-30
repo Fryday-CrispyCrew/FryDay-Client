@@ -1,3 +1,5 @@
+import useAuthTheme from "../../hooks/useAuthTheme";
+import { StatusBar } from "react-native";
 import React, { useMemo, useState, useEffect } from "react";
 import {
   View,
@@ -42,6 +44,7 @@ function nextRoute(status) {
 }
 
 export default function LoginScreen({ navigation }) {
+  const { isDark, colors } = useAuthTheme();
   const { width, height } = useWindowDimensions();
   const iconSize = useMemo(
     () => Math.max(48, Math.min(56, width * 0.14)),
@@ -151,9 +154,10 @@ export default function LoginScreen({ navigation }) {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-[#FF4D00]" edges={["top"]}>
+    <SafeAreaView className="flex-1" style={{ backgroundColor: isDark ? colors.wt : "#FF4D00" }} edges={["top"]}>
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={isDark ? colors.wt : "#FF4D00"} />
       <Image
-        source={require("../../assets/png/login-bg.png")}
+        source={isDark ? require("../../assets/png/login-dark-bg.png") : require("../../assets/png/login-bg.png")}
         style={{
           position: "absolute",
           left: 0,
@@ -176,11 +180,11 @@ export default function LoginScreen({ navigation }) {
             className="flex-row items-center justify-center mb-6 self-center"
             style={{ width: Math.min(240, width * 0.62) }}
           >
-            <View className="flex-1 h-[1px] bg-wt/25" />
-            <AppText variant="M500" className="text-wt/75 mx-4">
+            <View className="flex-1 h-[1px]" style={{ backgroundColor: isDark ? colors.surface25 : colors.wt25 }} />
+            <AppText variant="M500" className="mx-4" style={{ color: isDark ? colors.surface75 : colors.wt75 }}>
               간편하게 시작하기
             </AppText>
-            <View className="flex-1 h-[1px] bg-wt/25" />
+            <View className="flex-1 h-[1px]" style={{ backgroundColor: isDark ? colors.surface25 : colors.wt25 }} />
           </View>
 
           <View
@@ -224,7 +228,7 @@ export default function LoginScreen({ navigation }) {
                     resizeMode="contain"
                   />
                 </TouchableOpacity>
-                <AppText variant="M500" className="text-wt mt-2">
+                <AppText variant="M500" className="mt-2" style={{ color: isDark ? colors.gr : colors.wt }}>
                   {it.label}
                 </AppText>
               </View>

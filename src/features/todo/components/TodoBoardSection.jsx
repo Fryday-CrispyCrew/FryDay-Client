@@ -1,3 +1,4 @@
+import { useThemeColors, resolveThemeColor } from "../../../shared/styles/theme";
 import { createTodoDeleteGuard } from "../lib/todoDeleteGuard";
 import React, { useMemo, useState, useCallback, useEffect, useRef } from "react";
 import { View, TouchableOpacity } from "react-native";
@@ -65,6 +66,7 @@ function TodoItem({
   isViewingToday,
   categoryColor,
 }) {
+  const colors = useThemeColors();
   const renderRightActions = () => (
     <View className="flex-row items-center pr-[2px] pl-[6px]">
       <TouchableOpacity
@@ -75,13 +77,13 @@ function TodoItem({
         accessibilityState={{ disabled: deleteDisabled }}
         onPress={() => onDelete(item)}
       >
-        <DeleteIcon width={24} height={24} />
+        <DeleteIcon width={24} height={24} color={colors.wt} />
       </TouchableOpacity>
 
       {isViewingToday ? (
         <TouchableOpacity
           style={{ borderColor: categoryColor }}
-          className="h-[35px] w-12 items-center justify-center rounded-xl border-2 bg-white"
+          className="h-[35px] w-12 items-center justify-center rounded-xl border-2 bg-wt"
           activeOpacity={0.7}
           onPress={() => onDoTomorrow?.(item)}
         >
@@ -90,7 +92,7 @@ function TodoItem({
       ) : (
         <TouchableOpacity
           style={{ borderColor: categoryColor }}
-          className="h-[35px] w-12 items-center justify-center rounded-xl border-2 bg-white"
+          className="h-[35px] w-12 items-center justify-center rounded-xl border-2 bg-wt"
           activeOpacity={0.7}
           onPress={() => onDoToday?.(item)}
         >
@@ -140,7 +142,7 @@ function TodoItem({
             {item.done ? (
               <TodoRadioOnIcon width={24} height={24} color={categoryColor} />
             ) : (
-              <TodoRadioOffIcon width={24} height={24} />
+              <TodoRadioOffIcon color={colors.gr200} width={24} height={24} />
             )}
           </TouchableOpacity>
         </View>
@@ -165,7 +167,8 @@ function CategoryHeader({
   onToggleSection,
   onPressAddTodo,
 }) {
-  const color = category.color ?? colors.or;
+  const colors = useThemeColors();
+  const color = resolveThemeColor(category.color, colors) ?? colors.or;
 
   return (
     <View
@@ -186,7 +189,7 @@ function CategoryHeader({
           {category.label}
         </AppText>
         <View className="w-1" />
-        <Chevron isOpen={isOpen} color="#FFFFFF" />
+        <Chevron isOpen={isOpen} color={colors.wt} />
       </TouchableOpacity>
 
       <TouchableOpacity
@@ -213,6 +216,7 @@ export default function TodoBoardSection({
   todos: todosProp,
   setParentScrollEnabled,
 }) {
+  const colors = useThemeColors();
   const { open, close } = useModalStore();
 
   const { data: rawCategories = [], isLoading: isCategoriesLoading } =
@@ -862,7 +866,7 @@ export default function TodoBoardSection({
           const categoryId = category.categoryId;
           const sectionTodos = groupedTodos[categoryId] ?? [];
           const isOpen = !!openMap?.[categoryId];
-          const color = category.color ?? colors.or;
+          const color = resolveThemeColor(category.color, colors) ?? colors.or;
 
           return (
             <View key={categoryId}>
@@ -920,7 +924,7 @@ export default function TodoBoardSection({
         })}
 
         <View className=" mt-3">
-          <Dotted width="100%" height={1} preserveAspectRatio="none"/>
+          <Dotted color={colors.gr100} width="100%" height={1} preserveAspectRatio="none"/>
         </View>
 
         <View className="mt-[18px]">

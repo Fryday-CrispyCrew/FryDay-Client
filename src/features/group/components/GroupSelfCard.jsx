@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React from "react";
 import { View, useWindowDimensions } from "react-native";
 import AppText from "../../../shared/components/AppText";
@@ -25,6 +26,7 @@ export default function GroupSelfCard({
   max = 10,
   cheerCount,
 }) {
+  const colors = useThemeColors();
   const { width } = useWindowDimensions();
   const graphicSize = width < 390 ? 80 : 120;
   const hasCheer = cheerCount !== undefined && cheerCount !== null;

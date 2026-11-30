@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React, { useState } from "react";
 import { Pressable, TouchableOpacity, View } from "react-native";
 import AppText from "../../../shared/components/AppText";
@@ -28,6 +29,7 @@ export default function GroupInviteCard({
   onCopy,
   onShare,
 }) {
+  const colors = useThemeColors();
   const NameRow = (
     <View
       style={{
@@ -144,6 +146,7 @@ export default function GroupInviteCard({
  *  TouchableOpacity + onPressIn/Out state 로 대체.)
  */
 function CopyButton({ disabled, onPress, copied }) {
+  const colors = useThemeColors();
   const [pressed, setPressed] = useState(false);
   return (
     <TouchableOpacity
@@ -183,6 +186,7 @@ function CopyButton({ disabled, onPress, copied }) {
  * disabled 시 gray-out.
  */
 function ShareButton({ disabled, onPress }) {
+  const colors = useThemeColors();
   const [pressed, setPressed] = useState(false);
   return (
     <TouchableOpacity

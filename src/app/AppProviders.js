@@ -1,10 +1,13 @@
+import { initializeThemePreference } from "../shared/styles/themePreference";
+import { vars } from "nativewind";
+import { useThemeColors, themeVariables } from "../shared/styles/theme";
 import { queueGroupNotification, flushGroupNotification, queueGroupTarget } from "../notifications/lib/groupNotificationNavigation";
 // src/app/AppProviders.js
-import React, {useEffect} from "react";
+import React, {useEffect, useState} from "react";
 import {AppState, Linking} from "react-native";
 import {parseInviteCode} from "../features/group/lib/groupInviteLink";
 import NetInfo from "@react-native-community/netinfo";
-import {NavigationContainer} from "@react-navigation/native";
+import {NavigationContainer, DefaultTheme} from "@react-navigation/native";
 import {
   QueryClientProvider,
   onlineManager,
@@ -26,6 +29,12 @@ import {getColdStartNotificationPromise} from "../notifications/background/regis
 import {logNotificationClick} from "../notifications/lib/logNotificationClick";
 
 export default function AppProviders({children}) {
+  const colors = useThemeColors();
+  const [themeReady, setThemeReady] = useState(false);
+  useEffect(() => {
+    initializeThemePreference().catch(() => {}).finally(() => setThemeReady(true));
+  }, []);
+  const navigationTheme = { ...DefaultTheme, colors: { ...DefaultTheme.colors, background: colors.wt, card: colors.wt, text: colors.bk, border: colors.gr100, primary: colors.or } };
   const [fontsLoaded] = useFonts({
     "Pretendard-Regular": require("../shared/assets/fonts/Pretendard-Regular.otf"),
     "Pretendard-Medium": require("../shared/assets/fonts/Pretendard-Medium.otf"),
@@ -80,24 +89,24 @@ export default function AppProviders({children}) {
 
   // ✅ 폰트가 다 로딩되면 네이티브 스플래시 숨기기
   useEffect(() => {
-    if (fontsLoaded) {
+    if (fontsLoaded && themeReady) {
       SplashScreen.hideAsync().catch(() => {});
     }
-  }, [fontsLoaded]);
+  }, [fontsLoaded, themeReady]);
 
-  if (!fontsLoaded) {
+  if (!fontsLoaded || !themeReady) {
     return null;
   }
 
   return (
-    <GestureHandlerRootView style={{flex: 1}}>
+    <GestureHandlerRootView style={[{flex: 1, backgroundColor: colors.wt}, vars(themeVariables(colors))]}>
       <ReducedMotionConfig mode={ReduceMotion.Never} />
       {/* ⭐ 제일 바깥 */}
       <SafeAreaProvider>
         <BottomSheetModalProvider>
           {/* ⭐ SafeArea 컨텍스트 */}
           <QueryClientProvider client={queryClient}>
-            <NavigationContainer ref={navigationRef} onReady={() => { void flushGroupNotification().catch(() => {}); }} onStateChange={() => { void flushGroupNotification().catch(() => {}); }}>{children}</NavigationContainer>
+            <NavigationContainer theme={navigationTheme} ref={navigationRef} onReady={() => { void flushGroupNotification().catch(() => {}); }} onStateChange={() => { void flushGroupNotification().catch(() => {}); }}>{children}</NavigationContainer>
             <CenterToastHost />
             <ModalHost />
           </QueryClientProvider>

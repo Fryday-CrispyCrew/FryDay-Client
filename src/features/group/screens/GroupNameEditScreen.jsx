@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React, { useMemo, useRef, useState } from "react";
 import {
   Keyboard,
@@ -32,6 +33,7 @@ const GROUP_NAME_MAX = 10;
  * - 공백만 입력 케이스 에러 (S500)
  */
 export default function GroupNameEditScreen() {
+  const colors = useThemeColors();
   const navigation = useNavigation();
   const route = useRoute();
   const { width } = useWindowDimensions();
@@ -125,7 +127,7 @@ export default function GroupNameEditScreen() {
                 paddingHorizontal: 16,
                 paddingVertical: 0,
                 borderWidth: 1,
-                borderColor: isError ? "#F97316" : "#E5E7EB",
+                borderColor: isError ? colors.or : colors.gr100,
                 justifyContent: "center",
               }}
             >

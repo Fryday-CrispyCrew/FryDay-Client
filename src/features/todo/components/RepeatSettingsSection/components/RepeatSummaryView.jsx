@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../../../shared/styles/theme";
 import React from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import RepeatRow from "./RepeatRow";
@@ -22,6 +23,7 @@ export default function RepeatSummaryView({
   guardOpen,
   onToggleOpenKey,
 }) {
+  const colors = useThemeColors();
   return (
     <>
       <RepeatRow

@@ -11,7 +11,7 @@ export default function ToggleMenu({
     return (
         <View className="py-3">
             <View className="flex-row justify-between items-center gap-2">
-                <View>
+                <View style={{ flex: 1 }}>
                     <AppText variant="L500" className="text-bk">
                         {title}
                     </AppText>
@@ -21,6 +21,11 @@ export default function ToggleMenu({
                 </View>
 
                 <Pressable
+                    accessibilityRole="switch"
+                    accessibilityState={{ checked: !!value, disabled }}
+                    accessibilityLabel={title}
+                    disabled={disabled}
+                    style={{ flexShrink: 0 }}
                     onPress={() => {
                         if (disabled) return;
                         onToggle?.(!value);

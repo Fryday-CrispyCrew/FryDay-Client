@@ -1,8 +1,10 @@
+import { useAppColorScheme as useColorScheme } from "../styles/themePreference";
 import React from "react";
-import { View, Image } from "react-native";
+import {View, Image} from "react-native";
 import BaseModal from "../components/modal/BaseModal";
 
 export default function LoadingModal({ visible }) {
+    const isDark = useColorScheme() === "dark";
     return (
         <BaseModal hideCard
             visible={!!visible}
@@ -13,7 +15,7 @@ export default function LoadingModal({ visible }) {
         >
             <View style={styles.overlay}>
                 <Image
-                    source={require("../assets/png/Loading.png")}
+                    source={isDark ? require("../assets/png/Loading_dark.png") : require("../assets/png/Loading.png")}
                     style={styles.image}
                     resizeMode="contain"
                 />

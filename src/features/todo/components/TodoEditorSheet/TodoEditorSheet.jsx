@@ -1,3 +1,5 @@
+import { vars } from "nativewind";
+import { useThemeColors, themeVariables } from "../../../../shared/styles/theme";
 import React, {
   useCallback,
   useEffect,
@@ -351,6 +353,7 @@ const TodoEditorSheet = React.forwardRef(function TodoEditorSheet(
   },
   ref,
 ) {
+  const colors = useThemeColors();
   const insets = useSafeAreaInsets();
 
   const isSubmittingRef = useRef(false);
@@ -1083,13 +1086,13 @@ const TodoEditorSheet = React.forwardRef(function TodoEditorSheet(
       onAnimate={handleSheetAnimate}
       keyboardBehavior="interactive"
       keyboardBlurBehavior="restore"
-      backgroundStyle={{ backgroundColor: "#FAFAFA" }}
-      handleIndicatorStyle={{ backgroundColor: "#D0D0D0", width: "38.4%" }}
+      backgroundStyle={{ backgroundColor: colors.wt }}
+      handleIndicatorStyle={{ backgroundColor: colors.gr200, width: "38.4%" }}
       enableContentPanningGesture={false}
       enablePanDownToClose={false}
       enableHandlePanningGesture={false}
     >
-      <BottomSheetView>
+      <BottomSheetView style={vars(themeVariables(colors))}>
         <View className="relative">
           {!isSheetReady && (
             <View

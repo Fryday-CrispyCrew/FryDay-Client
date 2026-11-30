@@ -6,11 +6,12 @@ const makeType = (size) => [
   size,
   {
     // lineHeight: size * 1.5, // 150%
-    letterSpacing: size * 0.012, // 1.2%
+    letterSpacing: 0,
   },
 ];
 
 const colors = require("./src/shared/styles/colors"); // 경로는 네 구조에 맞게
+const darkColors = require("./src/shared/styles/darkColors");
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -37,7 +38,12 @@ module.exports = {
         "body-m": makeType(12),
         "body-s": makeType(10),
       },
-      colors,
+      colors: {
+        ...Object.fromEntries(Object.entries(colors).map(([key, value]) => [
+          key, value.startsWith("#") ? `rgb(var(--color-${key}) / <alpha-value>)` : `var(--color-${key})`,
+        ])),
+        dark: darkColors,
+      },
       borderRadius: {
         // Radius System
         chip: 24, // Chip / Badge

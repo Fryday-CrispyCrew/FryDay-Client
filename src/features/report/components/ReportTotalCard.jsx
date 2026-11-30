@@ -1,7 +1,11 @@
+import { useAppColorScheme as useColorScheme } from "../../../shared/styles/themePreference";
 import React, { useMemo } from 'react';
-import { View, useWindowDimensions } from 'react-native';
+import {View, useWindowDimensions} from "react-native";
 import AppText from '../../../shared/components/AppText';
 
+import { useThemeColors } from '../../../shared/styles/theme';
+import CompletedDarkSvg from '../assets/svg/Completed_dark.svg';
+import FailedDarkSvg from '../assets/svg/Failed_dark.svg';
 import TotalSvg from '../assets/svg/Total.svg';
 import CompletedSvg from '../assets/svg/Completed.svg';
 import FailedSvg from '../assets/svg/Failed.svg';
@@ -35,6 +39,8 @@ const CARD_META = {
 
 export default function ReportTotalCard({ type, count }) {
     const { width } = useWindowDimensions();
+    const colors = useThemeColors();
+    const isDark = useColorScheme() === "dark";
 
     const cardW = useMemo(() => {
         const w = width * 0.38;
@@ -43,7 +49,9 @@ export default function ReportTotalCard({ type, count }) {
 
     const cardH = 140;
 
-    const { title, Svg, bg, titleColor, valueColor, iconPosition } = CARD_META[type];
+    const { title, Svg: LightSvg, bg, titleColor, valueColor, iconPosition } = CARD_META[type];
+
+    const Svg = isDark && type === "completed" ? CompletedDarkSvg : isDark && type === "failed" ? FailedDarkSvg : LightSvg;
 
     const ICON_OFFSET = {
         total: { x: -4, y: 8 },
@@ -65,17 +73,18 @@ export default function ReportTotalCard({ type, count }) {
                 width: cardW,
                 height: cardH,
                 borderWidth: type === 'total' ? 0 : 1,
-                borderColor: '#F2F2F2',
+                borderColor: colors.gr100,
+                backgroundColor: type === "total" ? colors.or : isDark ? colors.gr : colors.wt,
             }}
         >
             <View className="px-5 pt-4 z-10">
-                <AppText variant="M600" className={`${titleColor} leading-4`}>
+                <AppText variant="M600" className={`${titleColor} leading-4`} style={type === "total" ? { color: "#FAFAFA" } : isDark ? { color: colors.gr500 } : undefined}>
                     {title}
                 </AppText>
             </View>
 
             <View className="absolute left-5 bottom-5 z-10">
-                <AppText variant="H2" className={valueColor}>
+                <AppText variant="H2" className={valueColor} style={type === "total" ? { color: "#FAFAFA" } : isDark ? { color: colors.gr500 } : undefined}>
                     {formatCount(count)}
                 </AppText>
             </View>

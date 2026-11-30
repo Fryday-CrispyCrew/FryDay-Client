@@ -6,7 +6,7 @@
     "version": "1.3.0",
     "orientation": "portrait",
     "icon": "./assets/fryday-icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/fryday-splash-logo6.png",
@@ -35,14 +35,27 @@
         ]
       },
       "appleTeamId": "4378PR9BBA",
-      "buildNumber": "15"
+      "buildNumber": "15",
+      "splash": {
+        "image": "./assets/fryday-splash-logo6.png",
+        "resizeMode": "cover",
+        "backgroundColor": "#FF5B22",
+        "dark": {
+          "backgroundColor": "#212020",
+          "image": "./assets/fryday-splash-dark.png"
+        }
+      }
     },
     "android": {
       "versionCode": 7,
       "splash": {
         "image": "./assets/fryday-splash-logo7.png",
         "resizeMode": "contain",
-        "backgroundColor": "#FF5B22"
+        "backgroundColor": "#FF5B22",
+        "dark": {
+          "backgroundColor": "#212020",
+          "image": "./src/features/auth/assets/png/login-dark-logo.png"
+        }
       },
       "adaptiveIcon": {
         "foregroundImage": "./assets/fryday-adaptive-icon3.png",
@@ -77,6 +90,7 @@
       "./plugins/withAndroidNotificationIcon",
       "./plugins/withNotifeeAndroidRepo",
       "expo-font",
+      "expo-system-ui",
       "expo-secure-store",
       [
         "@react-native-community/datetimepicker",

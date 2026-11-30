@@ -1,3 +1,4 @@
+import { useThemeColors, useThemeStyles } from "../../styles/theme";
 // src/shared/components/modal/BaseModal.jsx
 import React from "react";
 import {
@@ -23,6 +24,8 @@ export default function BaseModal({
                                     bodyStyle,
                                     backdropColor,
                                   }) {
+  const colors = useThemeColors();
+  const styles = useThemeStyles(baseStyles);
   const close = onBackdropPress ?? onRequestClose;
 
   return (
@@ -76,7 +79,7 @@ export default function BaseModal({
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   backdrop: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: "rgba(0,0,0,0.5)",
@@ -105,6 +108,7 @@ const styles = StyleSheet.create({
   side: { width: 34, height: 18 },
 
   title: {
+    color: colors.bk,
     lineHeight: 16 * 1.5,
   },
 

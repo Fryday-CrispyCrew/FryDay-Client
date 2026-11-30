@@ -1,3 +1,4 @@
+import { useThemeColors, useThemeStyles } from "../../../../shared/styles/theme";
 // src/features/todo/screens/Category/CategListScreen.jsx
 import React, {useCallback, useEffect, useMemo, useState} from "react";
 import {View, StyleSheet, TouchableOpacity} from "react-native";
@@ -25,6 +26,8 @@ const EMPTY_CATEGORIES = [];
 // ];
 
 export default function CategListScreen({navigation}) {
+  const colors = useThemeColors();
+  const styles = useThemeStyles(baseStyles);
   const {
     data: serverCategories = EMPTY_CATEGORIES,
     isLoading,
@@ -169,7 +172,7 @@ export default function CategListScreen({navigation}) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: colors.gr,

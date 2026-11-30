@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import { View, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AppText from '../../../shared/components/AppText';
@@ -7,6 +8,7 @@ import ChevronIcon from "../../../shared/components/ChevronIcon";
 import React from "react";
 
 export default function MyPageHeader({ showBackButton = false, title }) {
+  const colors = useThemeColors();
     const navigation = useNavigation();
 
     return (

@@ -1,12 +1,14 @@
+import { useAppColorScheme as useColorScheme } from "../../../shared/styles/themePreference";
+import { useThemeColors } from "../../../shared/styles/theme";
 import {View, TouchableOpacity} from "react-native";
 import AppText from "../../../shared/components/AppText";
 
-import MonthButton from "../assets/svg/Month.svg";
-import WeeklyButton from "../assets/svg/Weekly.svg";
+import MonthLightButton from "../assets/svg/Month.svg";
+import WeeklyLightButton from "../assets/svg/Weekly.svg";
+import WeeklyDarkButton from "../assets/svg/Weekly_dark.svg";
 import dayjs from "dayjs";
 import BorderButton from "../../../shared/components/BorderButton";
 import BackIcon from "../../../shared/assets/svg/Back.svg"
-import colors from "../../../shared/styles/colors";
 
 export default function CalendarHeader({
   date,
@@ -16,6 +18,10 @@ export default function CalendarHeader({
   navigation,
   onPressYearMonth,
 }) {
+  const colors = useThemeColors();
+  const isDark = useColorScheme() === "dark";
+  const MonthButton = MonthLightButton;
+  const WeeklyButton = isDark ? WeeklyDarkButton : WeeklyLightButton;
   const today = dayjs().startOf("day");
 
   const isInSameMonth =

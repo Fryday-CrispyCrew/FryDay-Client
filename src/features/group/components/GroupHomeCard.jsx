@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React from "react";
 import { Image, TouchableOpacity, View } from "react-native";
 import AppText from "../../../shared/components/AppText";
@@ -28,6 +29,7 @@ export default function GroupHomeCard({
   illustration,
   onPress,
 }) {
+  const colors = useThemeColors();
   return (
     <TouchableOpacity
       activeOpacity={0.7}
@@ -65,14 +67,14 @@ export default function GroupHomeCard({
         <View style={{ flexDirection: "row", alignItems: "center", marginTop: 2 }}>
           <AppText
             variant="M600"
-            style={{ color: colors.or, lineHeight: 18, letterSpacing: 0.144 }}
+            style={{ color: colors.or, lineHeight: 18, letterSpacing: 0 }}
           >
             {current}
           </AppText>
           <AppText
             variant="M500"
             className="text-gr500"
-            style={{ lineHeight: 18, letterSpacing: 0.144 }}
+            style={{ lineHeight: 18, letterSpacing: 0 }}
           >
             /{max}
           </AppText>

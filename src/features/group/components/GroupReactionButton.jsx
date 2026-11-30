@@ -1,5 +1,7 @@
+import { useAppColorScheme as useColorScheme } from "../../../shared/styles/themePreference";
+import { useThemeColors, useThemeStyles } from "../../../shared/styles/theme";
 import React, { useRef } from "react";
-import { Animated, Pressable, StyleSheet, View } from "react-native";
+import {Animated, Pressable, StyleSheet, View} from "react-native";
 import AppText from "../../../shared/components/AppText";
 import colors from "../../../shared/styles/colors";
 
@@ -39,6 +41,9 @@ export default function GroupReactionButton({
   disabled = false,
   style,
 }) {
+  const colors = useThemeColors();
+  const isDark = useColorScheme() === "dark";
+  const styles = useThemeStyles(baseStyles);
   const { Icon, label } = REACTION_MAP[type] ?? REACTION_MAP.bell;
   const contentColor = disabled ? colors.gr300 : colors.or;
   const scale = useRef(new Animated.Value(1)).current;
@@ -75,7 +80,7 @@ export default function GroupReactionButton({
         hitSlop={4}
         accessibilityRole="button"
         accessibilityState={{ disabled }}
-        style={[styles.button, disabled && styles.disabledButton]}
+        style={[styles.button, isDark && { backgroundColor: colors.gr, borderColor: colors.wt }, disabled && styles.disabledButton]}
       >
         <View
           style={{
@@ -102,7 +107,7 @@ export default function GroupReactionButton({
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   disabledButton: {
     backgroundColor: colors.gr200,
     borderColor: colors.gr200,

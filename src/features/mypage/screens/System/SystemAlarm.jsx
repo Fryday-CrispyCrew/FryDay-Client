@@ -1,6 +1,10 @@
+import { useAppColorScheme as useColorScheme } from "../../../../shared/styles/themePreference";
+import AppText from "../../../../shared/components/AppText";
+import { setThemePreference } from "../../../../shared/styles/themePreference";
+import { toast } from "../../../../shared/components/toast/CenterToast";
 import { SafeAreaView } from "react-native-safe-area-context";
 import MyPageHeader from "../../components/MypageHeader";
-import { View, Platform, Linking, AppState } from "react-native";
+import {View, Platform, Linking, AppState, ScrollView} from "react-native";
 import ToggleMenu from "../../components/ToggleMenu";
 import * as Notifications from "expo-notifications";
 import { useEffect, useRef, useState, useCallback } from "react";
@@ -10,6 +14,15 @@ import { useNotificationSettingsQuery } from "../../queries/notification/useNoti
 import { useCreateMarketingConsentMutation } from "../../../auth/queries/marketing/useCreateMarketingConsentMutation";
 
 export default function SystemAlarm() {
+  const isDark = useColorScheme() === "dark";
+  const [themeSaving, setThemeSaving] = useState(false);
+  const handleToggleTheme = async (next) => {
+    if (themeSaving) return;
+    setThemeSaving(true);
+    try { await setThemePreference(next); }
+    catch { toast("화면 설정을 저장하지 못했어요. 다시 시도해 주세요."); }
+    finally { setThemeSaving(false); }
+  };
   const updateSettings = useUpdateNotificationSettingsMutation();
   const createMarketingConsent = useCreateMarketingConsentMutation();
   const { data, refetch } = useNotificationSettingsQuery();
@@ -232,8 +245,12 @@ export default function SystemAlarm() {
 
   return (
     <SafeAreaView className="flex-1">
-      <MyPageHeader showBackButton title="알림 설정" />
-      <View className="px-5 gap-6">
+      <MyPageHeader showBackButton title="환경 설정" />
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 24 }}>
+        <AppText variant="M500" className="text-gr500">화면</AppText>
+        <ToggleMenu title="다크모드" content="프라이데이를 다크모드로 즐길 수 있어요" value={isDark} onToggle={handleToggleTheme} disabled={themeSaving} />
+        <AppText variant="M500" className="text-gr500 mt-6">알림</AppText>
+        <View className="gap-6">
         <ToggleMenu
           title="푸시 알림"
           content="프라이데이에서 보내는 푸시 알람을 받을 수 있어요"
@@ -257,7 +274,8 @@ export default function SystemAlarm() {
           onToggle={handleToggleMarketing}
           disabled={!canControlChildren}
         />
-      </View>
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }

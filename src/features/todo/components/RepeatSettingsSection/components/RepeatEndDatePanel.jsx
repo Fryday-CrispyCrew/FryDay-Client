@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../../../shared/styles/theme";
 import React from "react";
 import { Pressable, Text, TouchableOpacity, View } from "react-native";
 import RepeatRow from "./RepeatRow";
@@ -26,6 +27,7 @@ export default function RepeatEndDatePanel({
   unlockEndCalendarIfNone,
   onToggleOpenKey,
 }) {
+  const colors = useThemeColors();
   const isEndNone = draftEndType === "none";
 
   return (
@@ -212,7 +214,7 @@ export default function RepeatEndDatePanel({
             {isEndNone ? (
               <RadioOn width={18} height={18} color={colors.or} />
             ) : (
-              <RadioOff width={18} height={18} />
+              <RadioOff color={colors.gr200} width={18} height={18} />
             )}
           </TouchableOpacity>
         </View>

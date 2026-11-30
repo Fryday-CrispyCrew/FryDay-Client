@@ -1,7 +1,7 @@
 import { ScrollView, TouchableOpacity, View } from "react-native";
 import AppText from "../../../../../shared/components/AppText";
 import ChevronIcon from "../../../../../shared/components/ChevronIcon";
-import colors from "../../../../../shared/styles/colors";
+import { useThemeColors, resolveThemeColor } from "../../../../../shared/styles/theme";
 
 export default function CategorySelector({
   categories = [],
@@ -11,6 +11,7 @@ export default function CategorySelector({
   setIsCategoryOpen,
   onPickCategory,
 }) {
+  const colors = useThemeColors();
   const selectedCategory = categories.find(
     (s) => s.categoryId === draftCategoryId,
   );
@@ -27,9 +28,9 @@ export default function CategorySelector({
     >
       <View
         className="px-2.5 py-1.5 rounded-full"
-        style={{ backgroundColor: selectedCategory?.color ?? "#FF5B22" }}
+        style={{ backgroundColor: resolveThemeColor(selectedCategory?.color, colors) ?? colors.or }}
       >
-        <AppText variant="M600" className="text-white">
+        <AppText variant="M600" className="text-wt">
           {selectedCategory?.label ?? categoryLabel}
         </AppText>
       </View>
@@ -59,7 +60,7 @@ export default function CategorySelector({
               key={c.categoryId}
               activeOpacity={0.7}
               onPress={() => onPickCategory(c.categoryId)}
-              className="px-2.5 py-1.5 rounded-full bg-gray-100"
+              className="px-2.5 py-1.5 rounded-full bg-gr100"
             >
               <AppText variant="M600" className="text-gr300">
                 {c.label}

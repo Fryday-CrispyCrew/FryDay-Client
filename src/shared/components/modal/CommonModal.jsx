@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../styles/theme";
 // src/shared/components/modal/CommonModal.jsx
 import React from "react";
 import { View, TouchableOpacity } from "react-native";
@@ -6,6 +7,7 @@ import colors from "../../styles/colors";
 import AppText from "../AppText";
 
 function Button({ label, onPress, variant = "primary" }) {
+  const colors = useThemeColors();
   const isPrimary = variant === "primary";
 
   return (

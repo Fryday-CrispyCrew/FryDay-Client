@@ -1,3 +1,4 @@
+import { useThemeColors, useThemeStyles } from "../../../shared/styles/theme";
 // src/app/navigation/stacks/components/CustomTabBar.jsx
 import React from "react";
 import {StackActions} from "@react-navigation/native";
@@ -8,6 +9,8 @@ import {getDeepActiveRouteName} from "./navigationHelper";
 import colors from "../../../shared/styles/colors";
 
 export default function CustomTabBar({state, navigation}) {
+  const colors = useThemeColors();
+  const styles = useThemeStyles(baseStyles);
   const insets = useSafeAreaInsets();
 
   const activeTabRoute = state.routes[state.index];
@@ -37,7 +40,7 @@ export default function CustomTabBar({state, navigation}) {
         const focused = state.index === index;
         const {label, active, inactive} = TAB_CONFIG[route.name];
         const Icon = focused ? active : inactive;
-        const color = focused ? "#141312" : "rgba(20, 19, 18, 0.25)";
+        const color = focused ? colors.bk : colors.gr200;
 
         const onPress = () => {
           const event = navigation.emit({
@@ -63,7 +66,7 @@ export default function CustomTabBar({state, navigation}) {
             style={styles.tabButton}
             activeOpacity={0.8}
           >
-            <Icon width={24} height={24} />
+            <Icon width={24} height={24} color={color} />
             <Text style={[styles.label, {color}]}>{label}</Text>
           </TouchableOpacity>
         );
@@ -72,7 +75,7 @@ export default function CustomTabBar({state, navigation}) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   tabBar: {
     flexDirection: "row",
     justifyContent: "space-around",
