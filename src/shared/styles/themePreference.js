@@ -1,5 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Appearance } from "react-native";
+import { Appearance, AppState } from "react-native";
 import { useSyncExternalStore } from "react";
 
 export const THEME_PREFERENCE_KEY = "appearancePreference";
@@ -26,7 +26,7 @@ const persist = (value) => {
 };
 
 // Never override native Appearance: it must keep reporting OS changes.
-Appearance.addChangeListener(({ colorScheme }) => {
+function syncSystemMode(colorScheme) {
   const next = colorScheme ?? "light";
   if (next === systemMode) return;
   systemMode = next;
@@ -34,7 +34,16 @@ Appearance.addChangeListener(({ colorScheme }) => {
   revision += 1;
   emit();
   void persist(null).catch(() => {});
+}
+Appearance.addChangeListener(({ colorScheme }) => syncSystemMode(colorScheme));
+AppState.addEventListener("change", (state) => {
+  if (state === "active") syncSystemMode(Appearance.getColorScheme());
 });
+
+// Clear native overrides left by the previous switch implementation, including
+// across Fast Refresh. Removing the old JS call alone does not reset UIWindow.
+Appearance.setColorScheme(null);
+syncSystemMode(Appearance.getColorScheme());
 
 export function useAppColorScheme() {
   return useSyncExternalStore(subscribe, snapshot, snapshot);
