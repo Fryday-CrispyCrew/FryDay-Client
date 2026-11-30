@@ -66,6 +66,7 @@ function TodoItem({
   isViewingToday,
   categoryColor,
 }) {
+  const colors = useThemeColors();
   const renderRightActions = () => (
     <View className="flex-row items-center pr-[2px] pl-[6px]">
       <TouchableOpacity
@@ -141,7 +142,7 @@ function TodoItem({
             {item.done ? (
               <TodoRadioOnIcon width={24} height={24} color={categoryColor} />
             ) : (
-              <TodoRadioOffIcon width={24} height={24} />
+              <TodoRadioOffIcon color={colors.gr200} width={24} height={24} />
             )}
           </TouchableOpacity>
         </View>

@@ -214,7 +214,7 @@ export default function RepeatEndDatePanel({
             {isEndNone ? (
               <RadioOn width={18} height={18} color={colors.or} />
             ) : (
-              <RadioOff width={18} height={18} />
+              <RadioOff color={colors.gr200} width={18} height={18} />
             )}
           </TouchableOpacity>
         </View>

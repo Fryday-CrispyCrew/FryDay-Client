@@ -236,6 +236,7 @@ function CategorySection({ section, isFirst }) {
  * 읽기 전용 투두 한 줄. 체크박스는 시각적 표시만 (탭 불가).
  */
 function ReadOnlyTodoRow({ todo, color }) {
+  const colors = useThemeColors();
   return (
     <View
       style={{
@@ -251,7 +252,7 @@ function ReadOnlyTodoRow({ todo, color }) {
       {todo.done ? (
         <TodoRadioOnIcon width={24} height={24} color={color} />
       ) : (
-        <TodoRadioOffIcon width={24} height={24} />
+        <TodoRadioOffIcon color={colors.gr200} width={24} height={24} />
       )}
     </View>
   );

@@ -18,7 +18,7 @@ export default function DoNotAskAgainCheckbox({checked, onToggle}) {
       {checked ? (
         <RadioOn width={20} height={20} color={colors.or} />
       ) : (
-        <RadioOff width={20} height={20} />
+        <RadioOff color={colors.gr200} width={20} height={20} />
       )}
     </TouchableOpacity>
   );
