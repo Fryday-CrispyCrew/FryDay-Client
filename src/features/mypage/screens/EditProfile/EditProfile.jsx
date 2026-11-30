@@ -1,17 +1,7 @@
+import { useAppColorScheme as useColorScheme } from "../../../../shared/styles/themePreference";
 import { useThemeColors } from "../../../../shared/styles/theme";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import {
-    TextInput,
-    Image,
-    useColorScheme,
-    TouchableOpacity,
-    View,
-    KeyboardAvoidingView,
-    Keyboard,
-    useWindowDimensions,
-    Platform,
-    ScrollView,
-} from "react-native";
+import {TextInput, Image, TouchableOpacity, View, KeyboardAvoidingView, Keyboard, useWindowDimensions, Platform, ScrollView} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import AppText from "../../../../shared/components/AppText";

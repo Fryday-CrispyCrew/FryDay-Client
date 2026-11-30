@@ -1,6 +1,7 @@
+import { useAppColorScheme as useColorScheme } from "../../../shared/styles/themePreference";
 import { useThemeColors } from "../../../shared/styles/theme";
 import React, { useMemo } from 'react';
-import { View, Image, useWindowDimensions, useColorScheme } from 'react-native';
+import {View, Image, useWindowDimensions} from "react-native";
 import Svg, { Path, Circle, Line } from 'react-native-svg';
 
 import AppText from '../../../shared/components/AppText';

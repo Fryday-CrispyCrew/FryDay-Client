@@ -1,5 +1,6 @@
+import { useAppColorScheme as useColorScheme } from "../../../shared/styles/themePreference";
 import { useMemo } from "react";
-import { useColorScheme } from "react-native";
+
 import { TodoLottie } from "../assets/lottie";
 
 // Preserve motion and character colors; adapt only the baked-in ground shadows.

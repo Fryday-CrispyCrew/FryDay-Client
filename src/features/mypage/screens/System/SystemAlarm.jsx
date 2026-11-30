@@ -1,9 +1,10 @@
+import { useAppColorScheme as useColorScheme } from "../../../../shared/styles/themePreference";
 import AppText from "../../../../shared/components/AppText";
 import { setThemePreference } from "../../../../shared/styles/themePreference";
 import { toast } from "../../../../shared/components/toast/CenterToast";
 import { SafeAreaView } from "react-native-safe-area-context";
 import MyPageHeader from "../../components/MypageHeader";
-import { View, Platform, Linking, AppState, ScrollView, useColorScheme } from "react-native";
+import {View, Platform, Linking, AppState, ScrollView} from "react-native";
 import ToggleMenu from "../../components/ToggleMenu";
 import * as Notifications from "expo-notifications";
 import { useEffect, useRef, useState, useCallback } from "react";

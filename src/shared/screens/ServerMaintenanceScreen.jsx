@@ -1,5 +1,6 @@
+import { useAppColorScheme as useColorScheme } from "../styles/themePreference";
 import React from "react";
-import { useColorScheme, View, Image, StatusBar } from "react-native";
+import {View, Image, StatusBar} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AppText from "../components/AppText";
 

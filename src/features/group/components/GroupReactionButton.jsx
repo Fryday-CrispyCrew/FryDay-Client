@@ -1,6 +1,7 @@
+import { useAppColorScheme as useColorScheme } from "../../../shared/styles/themePreference";
 import { useThemeColors, useThemeStyles } from "../../../shared/styles/theme";
 import React, { useRef } from "react";
-import { Animated, Pressable, StyleSheet, View, useColorScheme } from "react-native";
+import {Animated, Pressable, StyleSheet, View} from "react-native";
 import AppText from "../../../shared/components/AppText";
 import colors from "../../../shared/styles/colors";
 

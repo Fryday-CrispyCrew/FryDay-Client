@@ -1,5 +1,6 @@
+import { useAppColorScheme as useColorScheme } from "../../../shared/styles/themePreference";
 import { useThemeColors } from "../../../shared/styles/theme";
-import {View, TouchableOpacity, useColorScheme} from "react-native";
+import {View, TouchableOpacity} from "react-native";
 import AppText from "../../../shared/components/AppText";
 
 import MonthLightButton from "../assets/svg/Month.svg";

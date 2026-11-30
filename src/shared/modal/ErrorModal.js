@@ -1,5 +1,6 @@
+import { useAppColorScheme as useColorScheme } from "../styles/themePreference";
 import React from "react";
-import { useColorScheme, View, Image } from "react-native";
+import {View, Image} from "react-native";
 import BaseModal from "../components/modal/BaseModal";
 import AppText from "../components/AppText";
 

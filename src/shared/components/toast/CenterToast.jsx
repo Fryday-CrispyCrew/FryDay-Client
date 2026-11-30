@@ -1,6 +1,7 @@
+import { useAppColorScheme as useColorScheme } from "../../styles/themePreference";
 // src/shared/components/toast/CenterToast.jsx
 import React, {useCallback, useEffect, useRef, useState} from "react";
-import {Animated, StyleSheet, Text, View, useColorScheme} from "react-native";
+import {Animated, StyleSheet, Text, View} from "react-native";
 import darkColors from "../../styles/darkColors";
 import colors from "../../styles/colors";
 

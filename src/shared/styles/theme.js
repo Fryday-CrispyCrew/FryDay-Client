@@ -1,5 +1,6 @@
+import { useAppColorScheme as useColorScheme } from "./themePreference";
 import { useMemo } from "react";
-import { useColorScheme } from "react-native";
+
 import light from "./colors";
 import dark from "./darkColors";
 
