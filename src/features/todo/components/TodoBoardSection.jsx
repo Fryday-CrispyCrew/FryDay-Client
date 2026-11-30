@@ -77,13 +77,13 @@ function TodoItem({
         accessibilityState={{ disabled: deleteDisabled }}
         onPress={() => onDelete(item)}
       >
-        <DeleteIcon width={24} height={24} />
+        <DeleteIcon width={24} height={24} color={colors.wt} />
       </TouchableOpacity>
 
       {isViewingToday ? (
         <TouchableOpacity
           style={{ borderColor: categoryColor }}
-          className="h-[35px] w-12 items-center justify-center rounded-xl border-2 bg-white"
+          className="h-[35px] w-12 items-center justify-center rounded-xl border-2 bg-wt"
           activeOpacity={0.7}
           onPress={() => onDoTomorrow?.(item)}
         >
@@ -92,7 +92,7 @@ function TodoItem({
       ) : (
         <TouchableOpacity
           style={{ borderColor: categoryColor }}
-          className="h-[35px] w-12 items-center justify-center rounded-xl border-2 bg-white"
+          className="h-[35px] w-12 items-center justify-center rounded-xl border-2 bg-wt"
           activeOpacity={0.7}
           onPress={() => onDoToday?.(item)}
         >
