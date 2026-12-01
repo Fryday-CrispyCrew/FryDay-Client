@@ -108,7 +108,7 @@ export default function MyProfileScreen() {
         <MyPageMenu showDivider menuTitle="환경 설정" to="Alarm" />
         <MyPageMenu showDivider menuTitle="이용 약관" to="Use" />
         <MyPageMenu menuTitle="자주 묻는 질문" to="Qna" />
-        <MyPageMenu menuTitle="버전 정보" rightText="v1.3.0" hideArrow />
+        <MyPageMenu menuTitle="버전 정보" rightText="v1.3.1" hideArrow />
       </View>
     </SafeAreaView>
   );
