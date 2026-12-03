@@ -6,10 +6,13 @@ import {
   Text,
   StyleSheet,
   Platform,
-  useColorScheme,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useThemeColors, useThemeStyles } from "../../../shared/styles/theme";
+import {
+  useThemeColors,
+  useThemeStyles,
+  darkPalette,
+} from "../../../shared/styles/theme";
 import { TAB_CONFIG, HIDDEN_ROUTES } from "./tabConfig";
 import { getDeepActiveRouteName } from "./navigationHelper";
 
@@ -17,7 +20,8 @@ export default function CustomTabBar({ state, navigation }) {
   const colors = useThemeColors();
   const styles = useThemeStyles(baseStyles);
   const insets = useSafeAreaInsets();
-  const isDark = useColorScheme() === "dark";
+
+  const isDark = colors === darkPalette;
 
   const inactiveColor = isDark
     ? "rgba(250, 250, 250, 0.25)"
