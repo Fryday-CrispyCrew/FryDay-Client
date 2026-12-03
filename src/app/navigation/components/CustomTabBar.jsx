@@ -1,17 +1,27 @@
-import { useThemeColors, useThemeStyles } from "../../../shared/styles/theme";
-// src/app/navigation/stacks/components/CustomTabBar.jsx
 import React from "react";
-import {StackActions} from "@react-navigation/native";
-import {View, TouchableOpacity, Text, StyleSheet, Platform} from "react-native";
-import {useSafeAreaInsets} from "react-native-safe-area-context";
-import {TAB_CONFIG, HIDDEN_ROUTES} from "./tabConfig";
-import {getDeepActiveRouteName} from "./navigationHelper";
-import colors from "../../../shared/styles/colors";
+import { StackActions } from "@react-navigation/native";
+import {
+  View,
+  TouchableOpacity,
+  Text,
+  StyleSheet,
+  Platform,
+  useColorScheme,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useThemeColors, useThemeStyles } from "../../../shared/styles/theme";
+import { TAB_CONFIG, HIDDEN_ROUTES } from "./tabConfig";
+import { getDeepActiveRouteName } from "./navigationHelper";
 
-export default function CustomTabBar({state, navigation}) {
+export default function CustomTabBar({ state, navigation }) {
   const colors = useThemeColors();
   const styles = useThemeStyles(baseStyles);
   const insets = useSafeAreaInsets();
+  const isDark = useColorScheme() === "dark";
+
+  const inactiveColor = isDark
+    ? "rgba(250, 250, 250, 0.25)"
+    : "rgba(20, 19, 18, 0.25)";
 
   const activeTabRoute = state.routes[state.index];
   const activeNestedRouteName = getDeepActiveRouteName(activeTabRoute);
@@ -32,15 +42,15 @@ export default function CustomTabBar({state, navigation}) {
         {
           paddingBottom: insets.bottom,
           backgroundColor: bgColor,
-          paddingTop: Platform.OS === "ios" ? 16 : 0, // ✅ iOS만 적용
+          paddingTop: Platform.OS === "ios" ? 16 : 0,
         },
       ]}
     >
       {state.routes.map((route, index) => {
         const focused = state.index === index;
-        const {label, active, inactive} = TAB_CONFIG[route.name];
+        const { label, active, inactive } = TAB_CONFIG[route.name];
         const Icon = focused ? active : inactive;
-        const color = focused ? colors.bk : colors.gr200;
+        const color = focused ? colors.bk : inactiveColor;
 
         const onPress = () => {
           const event = navigation.emit({
@@ -48,6 +58,7 @@ export default function CustomTabBar({state, navigation}) {
             target: route.key,
             canPreventDefault: true,
           });
+
           if (!focused && !event.defaultPrevented) {
             if (route.name === "Group" && route.state?.key) {
               navigation.dispatch({
@@ -55,6 +66,7 @@ export default function CustomTabBar({state, navigation}) {
                 target: route.state.key,
               });
             }
+
             navigation.navigate(route.name);
           }
         };
@@ -67,7 +79,7 @@ export default function CustomTabBar({state, navigation}) {
             activeOpacity={0.8}
           >
             <Icon width={24} height={24} color={color} />
-            <Text style={[styles.label, {color}]}>{label}</Text>
+            <Text style={[styles.label, { color }]}>{label}</Text>
           </TouchableOpacity>
         );
       })}
@@ -81,14 +93,12 @@ const baseStyles = StyleSheet.create({
     justifyContent: "space-around",
     borderTopWidth: 0,
     elevation: 0,
-    // paddingTop: 16,
-    // borderWidth: 5,
   },
   tabButton: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    gap: "3%", // 아이콘과 텍스트 간격
+    gap: "3%",
     height: 46,
   },
   label: {
