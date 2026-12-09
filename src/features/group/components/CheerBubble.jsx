@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React, { useState } from "react";
 import { View } from "react-native";
 import Svg, { Path } from "react-native-svg";
@@ -14,6 +15,7 @@ const PAD_H = 10; // 가로 padding ↑↑↑ (더 길게)
  * SVG Path 로 아웃라인 한번에 그려서 이음새 seam 없음.
  */
 export default function CheerBubble({ children, style }) {
+  const colors = useThemeColors();
   // 자식 콘텐츠 크기를 재고, 그 위에 SVG 로 아웃라인 오버레이
   const [size, setSize] = useState({ w: 0, h: 0 });
 

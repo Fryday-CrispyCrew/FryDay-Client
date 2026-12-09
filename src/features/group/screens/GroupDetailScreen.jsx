@@ -1,6 +1,5 @@
-import useGroupEvents from "../hooks/useGroupEvents";
 import React from "react";
-import { AppState, ScrollView, Text, View } from "react-native";
+import { AppState, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect, useNavigation, useRoute } from "@react-navigation/native";
 import dayjs from "dayjs";
@@ -14,7 +13,7 @@ import { useGroupQuery, useGroupCurrentUserIdQuery } from "../queries/groupQueri
 import { groupApi } from "../api/groupApi";
 import { toGroupMember, interactionPresentation } from "../lib/groupPresentation";
 import GroupMemberGrid from "../components/GroupMemberGrid";
-import { toast, toastTextStyle } from "../../../shared/components/toast/CenterToast";
+import { toast, ToastText } from "../../../shared/components/toast/CenterToast";
 
 import {
   subscribeInteractionCooldowns, getInteractionCooldownSnapshot,
@@ -34,8 +33,7 @@ export default function GroupDetailScreen() {
   const route = useRoute();
 
   const groupId = route.params?.groupId;
-  useGroupEvents(groupId);
-  const query = useGroupQuery(groupId);
+  const query = useGroupQuery(groupId, { enabled: false });
   const group = query.data;
   const groupName = group?.name ?? "";
   const date = group?.date ? dayjs(group.date).format("YYYY년 M월 D일") : "";
@@ -77,8 +75,8 @@ export default function GroupDetailScreen() {
       if (!mounted.current) return;
       toast.show(
         <View style={{ flexDirection: "row", alignItems: "center" }}>
-          <Text style={[toastTextStyle, { maxWidth: NAME_MAX_WIDTH }]} numberOfLines={1} ellipsizeMode="tail">{member.name}</Text>
-          <Text style={toastTextStyle}>{interactionPresentation[member.interaction].message}</Text>
+          <ToastText style={{ maxWidth: NAME_MAX_WIDTH }} numberOfLines={1} ellipsizeMode="tail">{member.name}</ToastText>
+          <ToastText>{interactionPresentation[member.interaction].message}</ToastText>
         </View>,
         { position: "center" },
       );

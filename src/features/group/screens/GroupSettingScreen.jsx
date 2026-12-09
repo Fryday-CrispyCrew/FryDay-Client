@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React, { useMemo, useRef, useState } from "react";
 import { ScrollView, Share, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -12,6 +13,8 @@ import GroupInviteCard from "../components/GroupInviteCard";
 import { useModalStore } from "../../../shared/stores/modal/modalStore";
 import { toast } from "../../../shared/components/toast/CenterToast";
 import { groupApi } from "../api/groupApi";
+import { buildInviteMessage } from "../lib/groupInviteLink";
+import { logInviteShare } from "../../../shared/lib/analytics";
 import { useGroupQuery, useGroupNotificationQuery, useGroupMutation } from "../queries/groupQueries";
 import GroupQueryState from "../components/GroupQueryState";
 import colors from "../../../shared/styles/colors";
@@ -26,6 +29,7 @@ const GROUP_MAX_MEMBERS = 10;
  *
  */
 export default function GroupSettingScreen() {
+  const colors = useThemeColors();
   const navigation = useNavigation();
   const route = useRoute();
   const openModal = useModalStore((s) => s.open);
@@ -76,8 +80,8 @@ export default function GroupSettingScreen() {
   };
 
   const inviteText = useMemo(
-    () => `우리 같이 할 일 같이 튀겨볼래?\n그룹 코드 : ${groupCode}`,
-    [groupCode],
+    () => buildInviteMessage(groupCode, groupName),
+    [groupCode, groupName],
   );
 
   const handlePressName = () => {
@@ -103,7 +107,8 @@ export default function GroupSettingScreen() {
   const handleShare = async () => {
     if (isFull) return;
     try {
-      await Share.share({ message: inviteText });
+      const result = await Share.share({ message: inviteText });
+      logInviteShare(result, { groupId, source: "group_setting" });
     } catch {
       // 유저 취소는 무시
     }

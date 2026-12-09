@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React from "react";
 import { View } from "react-native";
 import colors from "../../../shared/styles/colors";
@@ -11,6 +12,7 @@ const BORDER = 1;
  * 그림자 없음, border 만.
  */
 export default function SpeechBubble({ children, style }) {
+  const colors = useThemeColors();
   return (
     <View style={[{ alignItems: "center" }, style]}>
       <View

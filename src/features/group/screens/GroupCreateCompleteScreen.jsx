@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React, { useMemo } from "react";
 import {
   Share,
@@ -14,22 +15,26 @@ import PageHeader from "../../../shared/components/PageHeader";
 import SpeechBubble from "../components/SpeechBubble";
 import { toast } from "../../../shared/components/toast/CenterToast";
 import colors from "../../../shared/styles/colors";
+import { buildInviteMessage } from "../lib/groupInviteLink";
+import { logInviteShare } from "../../../shared/lib/analytics";
 import characterLottie from "../assets/lottie/character.json";
 
 export default function GroupCreateCompleteScreen() {
+  const colors = useThemeColors();
   const navigation = useNavigation();
   const route = useRoute();
   const { width } = useWindowDimensions();
 
   const maxInviteCount = Math.max(0, (route.params?.maxMemberCount ?? 10) - 1);
   const groupCode = route?.params?.groupCode ?? "";
+  const groupName = route?.params?.groupName ?? "";
 
   const containerWidth = Math.min(width - 40, 520);
   const LOTTIE_SIZE = 160;
 
   const inviteText = useMemo(
-    () => `우리 같이 할 일 같이 튀겨볼래?\n그룹 코드 : ${groupCode}`,
-    [groupCode],
+    () => buildInviteMessage(groupCode, groupName),
+    [groupCode, groupName],
   );
 
   const handleCopyCode = async () => {
@@ -48,7 +53,8 @@ export default function GroupCreateCompleteScreen() {
   const handleShare = async () => {
     if (!groupCode) return;
     try {
-      await Share.share({ message: inviteText });
+      const result = await Share.share({ message: inviteText });
+      logInviteShare(result, { groupId: route.params?.groupId, source: "create_complete" });
     } catch {
       // 유저가 공유 다이얼로그 취소한 경우도 여기로 옴 - 무시
     }
@@ -57,6 +63,16 @@ export default function GroupCreateCompleteScreen() {
   const handleGoBackToList = () => {
     // GroupHome 으로 팝. Stack 상위에 있으면 popToTop, 아니면 goBack 반복
     navigation.popToTop?.();
+  };
+
+  const handleGoToGroup = () => {
+    navigation.reset({
+      index: 1,
+      routes: [
+        { name: "GroupHome" },
+        { name: "GroupDetail", params: { groupId: route.params.groupId } },
+      ],
+    });
   };
 
   return (
@@ -214,10 +230,10 @@ export default function GroupCreateCompleteScreen() {
           </AppText>
         </TouchableOpacity>
 
-        {/* 그룹 목록으로 돌아가기 링크 - 버튼과 8px 간격 */}
+        {/* 그룹으로 이동하기 링크 - 버튼과 8px 간격 */}
         <TouchableOpacity
           activeOpacity={0.6}
-          onPress={handleGoBackToList}
+          onPress={handleGoToGroup}
           style={{
             alignSelf: "center",
             marginTop: 8,
@@ -232,7 +248,7 @@ export default function GroupCreateCompleteScreen() {
             className="text-gr500"
             style={{ textDecorationLine: "underline" }}
           >
-            그룹 목록으로 돌아가기
+            그룹으로 이동하기
           </AppText>
         </TouchableOpacity>
       </View>

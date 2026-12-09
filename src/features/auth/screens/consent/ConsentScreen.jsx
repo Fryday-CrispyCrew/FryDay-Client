@@ -1,3 +1,6 @@
+import Svg, { Path } from "react-native-svg";
+import useAuthTheme from "../../hooks/useAuthTheme";
+import { StatusBar } from "react-native";
 import React, {useCallback, useEffect, useMemo, useState} from "react";
 import {Pressable, ScrollView, TouchableOpacity, View} from "react-native";
 import {SafeAreaView, useSafeAreaInsets} from "react-native-safe-area-context";
@@ -20,6 +23,12 @@ import {TERMS_DATA} from "../../../../shared/constants/terms";
 
 // 체크 버튼
 function CheckIcon({checked}) {
+  const { isDark, colors } = useAuthTheme();
+  if (isDark) return (
+    <View style={{ width: 20, height: 20, margin: 2, borderRadius: 5, backgroundColor: checked ? colors.text : colors.gr200, alignItems: "center", justifyContent: "center" }}>
+      {checked && <Svg width={14} height={14} viewBox="0 0 14 14"><Path d="M3 7 L6 10 L11 4" fill="none" stroke={colors.gr} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" /></Svg>}
+    </View>
+  );
   return checked ? (
     <CheckOn width={24} height={24} />
   ) : (
@@ -29,10 +38,11 @@ function CheckIcon({checked}) {
 
 // 버튼 + 라벨
 function CheckRow({checked, onPress, label}) {
+  const { colors } = useAuthTheme();
   return (
     <Pressable onPress={onPress} className="flex-row items-center">
       <CheckIcon checked={checked} />
-      <AppText variant="XL500" className="ml-3 text-bk">
+      <AppText variant="XL500" className="ml-3 text-bk" style={{ color: colors.bk }}>
         {label}
       </AppText>
     </Pressable>
@@ -41,20 +51,21 @@ function CheckRow({checked, onPress, label}) {
 
 // 동의 컴포넌트
 function TermsBox({title, body}) {
+  const { colors } = useAuthTheme();
   return (
     <View>
-      <AppText variant="M500" className="text-gr500 mb-2">
+      <AppText variant="M500" className="text-gr500 mb-2" style={{ color: colors.gr500 }}>
         {title}
       </AppText>
 
-      <View className="relative rounded-2xl bg-gr">
+      <View className="relative rounded-2xl" style={{ backgroundColor: colors.gr }}>
         <ScrollView
           className="px-4 py-4"
           contentContainerStyle={{paddingBottom: 24}}
           style={{height: 120}}
           showsVerticalScrollIndicator={false}
         >
-          <AppText variant="L400" className="text-bk leading-[1.5]">
+          <AppText variant="L400" className="text-bk leading-[1.5]" style={{ color: colors.bk }}>
             {body}
           </AppText>
         </ScrollView>
@@ -64,6 +75,7 @@ function TermsBox({title, body}) {
 }
 
 export default function ConsentScreen() {
+  const { isDark, colors } = useAuthTheme();
   const navigation = useNavigation();
   const route = useRoute();
   const insets = useSafeAreaInsets();
@@ -138,15 +150,16 @@ export default function ConsentScreen() {
   ]);
 
   return (
-    <SafeAreaView className="flex-1 bg-wt">
+    <SafeAreaView className="flex-1" style={{ backgroundColor: colors.wt }}>
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.wt} />
       <View className="px-5 pt-4">
         <TouchableOpacity
           activeOpacity={0.5}
           onPress={goBackToAuth}
           className="flex-row items-center gap-2 self-start"
         >
-          <NamingArrow />
-          <AppText variant="H3" className="text-bk">
+          <NamingArrow color={colors.bk} />
+          <AppText variant="H3" className="text-bk" style={{ color: colors.bk }}>
             가입하기
           </AppText>
         </TouchableOpacity>
@@ -162,7 +175,7 @@ export default function ConsentScreen() {
         }}
       >
         <View className="mt-6">
-          <AppText variant="H2" className="text-bk leading-8">
+          <AppText variant="H2" className="text-bk leading-8" style={{ color: colors.bk }}>
             FryDay와 바삭한 하루를 시작하기 위해{"\n"}이용 약관 동의가 필요해요
           </AppText>
         </View>
@@ -193,7 +206,7 @@ export default function ConsentScreen() {
         </View>
 
         <View className="mt-4 gap-2">
-          <AppText variant="M500" className="text-gr500">
+          <AppText variant="M500" className="text-gr500" style={{ color: colors.gr500 }}>
             마케팅 정보 수신 동의 (선택)
           </AppText>
           <CheckRow
@@ -216,12 +229,14 @@ export default function ConsentScreen() {
         <Pressable
           disabled={!canNext || isSubmitting}
           onPress={onNext}
+          style={{ backgroundColor: canNext && !isSubmitting ? colors.bk : colors.gr200 }}
           className={`h-14 rounded-2xl items-center justify-center ${
             canNext && !isSubmitting ? "bg-bk" : "bg-gr200"
           }`}
         >
           <AppText
             variant="L600"
+            style={{ color: canNext && !isSubmitting ? colors.wt : colors.gr300 }}
             className={canNext && !isSubmitting ? "text-wt" : "text-gr300"}
           >
             다음으로

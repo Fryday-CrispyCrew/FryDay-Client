@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../../../shared/styles/theme";
 import React from "react";
 import { View, TouchableOpacity, Text } from "react-native";
 import ChevronIcon from "../../../../../shared/components/ChevronIcon";
@@ -24,6 +25,7 @@ export default function SelectDatePanel({
   wheelMonth,
   setWheelMonth,
 }) {
+  const colors = useThemeColors();
   if (!visible) return null;
 
   const handleOpenWheel = () => {
@@ -62,7 +64,7 @@ export default function SelectDatePanel({
             <ChevronIcon
               direction="left"
               size={18}
-              color="#666666"
+              color={colors.gr500}
               strokeWidth={2}
             />
           </TouchableOpacity>
@@ -87,7 +89,7 @@ export default function SelectDatePanel({
             <ChevronIcon
               direction="right"
               size={18}
-              color="#666666"
+              color={colors.gr500}
               strokeWidth={2}
             />
           </TouchableOpacity>

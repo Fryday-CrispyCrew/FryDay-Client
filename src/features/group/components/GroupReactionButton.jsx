@@ -1,5 +1,7 @@
+import { useAppColorScheme as useColorScheme } from "../../../shared/styles/themePreference";
+import { useThemeColors, useThemeStyles } from "../../../shared/styles/theme";
 import React, { useRef } from "react";
-import { Animated, Pressable, StyleSheet, View } from "react-native";
+import {Animated, Pressable, StyleSheet, View} from "react-native";
 import AppText from "../../../shared/components/AppText";
 import colors from "../../../shared/styles/colors";
 
@@ -39,7 +41,11 @@ export default function GroupReactionButton({
   disabled = false,
   style,
 }) {
+  const colors = useThemeColors();
+  const isDark = useColorScheme() === "dark";
+  const styles = useThemeStyles(baseStyles);
   const { Icon, label } = REACTION_MAP[type] ?? REACTION_MAP.bell;
+  const contentColor = disabled ? colors.gr300 : colors.or;
   const scale = useRef(new Animated.Value(1)).current;
 
   const onPressIn = () => {
@@ -62,8 +68,7 @@ export default function GroupReactionButton({
   return (
     <Animated.View
       style={[
-        { transform: [{ scale }], alignSelf: "flex-start", maxWidth: "100%" },
-        disabled && { opacity: 0.4 }, // 30초 쿨다운 등 disabled 시 시각적 표시
+        { transform: [{ scale }], alignSelf: "center", maxWidth: "100%" },
         style,
       ]}
     >
@@ -73,19 +78,28 @@ export default function GroupReactionButton({
         onPressOut={onPressOut}
         disabled={disabled}
         hitSlop={4}
-        style={styles.button}
+        accessibilityRole="button"
+        accessibilityState={{ disabled }}
+        style={[styles.button, isDark && { backgroundColor: colors.gr, borderColor: colors.wt }, disabled && styles.disabledButton]}
       >
         <View
           style={{
             width: ICON_SIZE,
             height: ICON_SIZE,
+            flexShrink: 0,
             alignItems: "center",
             justifyContent: "center",
           }}
         >
-          <Icon width={ICON_SIZE} height={ICON_SIZE} />
+          <Icon width={ICON_SIZE} height={ICON_SIZE} color={contentColor} />
         </View>
-        <AppText variant="L600" style={{ color: colors.or, flexShrink: 1 }}>
+        <AppText
+          variant="L600"
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.85}
+          style={{ color: contentColor, flexShrink: 1, textAlign: "center", includeFontPadding: false }}
+        >
           {label}
         </AppText>
       </Pressable>
@@ -93,16 +107,20 @@ export default function GroupReactionButton({
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
+  disabledButton: {
+    backgroundColor: colors.gr200,
+    borderColor: colors.gr200,
+  },
   button: {
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
     gap: 4,
     paddingTop: 4,
-    paddingRight: 8,
+    paddingRight: 16,
     paddingBottom: 4,
-    paddingLeft: 8,
+    paddingLeft: 12,
     borderRadius: 999,
     borderWidth: 1,
     borderColor: colors.gr200,

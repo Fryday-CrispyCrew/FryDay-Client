@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -48,6 +49,7 @@ function buildMonthToWeekState(currentMonthDate) {
 }
 
 export default function CalendarScreen({ navigation }) {
+  const colors = useThemeColors();
   const [ready, setReady] = useState(false);
   const [state, setState] = useState(() => buildTodayState("month"));
   const { mode, currentDate, selectedDate } = state;
@@ -199,7 +201,7 @@ export default function CalendarScreen({ navigation }) {
             </View>
 
             <View className="mx-5 mt-3">
-              <Dotted width="100%" height={1} preserveAspectRatio="none"/>
+              <Dotted color={colors.gr100} width="100%" height={1} preserveAspectRatio="none"/>
             </View>
 
             <ScrollView

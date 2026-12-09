@@ -1,14 +1,7 @@
+import { useAppColorScheme as useColorScheme } from "../../../../shared/styles/themePreference";
+import { useThemeColors } from "../../../../shared/styles/theme";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import {
-    TextInput,
-    TouchableOpacity,
-    View,
-    KeyboardAvoidingView,
-    Keyboard,
-    useWindowDimensions,
-    Platform,
-    ScrollView,
-} from "react-native";
+import {TextInput, Image, TouchableOpacity, View, KeyboardAvoidingView, Keyboard, useWindowDimensions, Platform, ScrollView} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import AppText from "../../../../shared/components/AppText";
@@ -34,6 +27,8 @@ const NICKNAME_MAX = 10;
 import LottieView from "lottie-react-native";
 
 export default function EditProfile({ navigation }) {
+  const colors = useThemeColors();
+  const isDark = useColorScheme() === "dark";
     const { width, height } = useWindowDimensions();
     const { logout, deleteAccount } = useAccountActions(navigation);
 
@@ -380,12 +375,20 @@ export default function EditProfile({ navigation }) {
                     }}
                     pointerEvents="auto"
                 >
+                    {isDark ? (
+                        <Image
+                            source={require("../../../../shared/assets/png/Loading_dark.png")}
+                            resizeMode="contain"
+                            style={{ width: 220, height: 220 }}
+                        />
+                    ) : (
                     <LottieView
                         source={require("../../assets/lottie/loading.json")}
                         autoPlay
                         loop
                         style={{ width: "100%", height: "100%" }}
                     />
+                    )}
                 </View>
 
             ) : null}

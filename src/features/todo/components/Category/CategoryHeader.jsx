@@ -1,3 +1,4 @@
+import { useThemeColors, useThemeStyles } from "../../../../shared/styles/theme";
 import React, {useMemo} from "react";
 import {View, StyleSheet, TouchableOpacity} from "react-native";
 import AppText from "../../../../shared/components/AppText";
@@ -11,6 +12,8 @@ export default function CategoryHeader({
   onPressBack,
   onPressPlus, // ✅ list에서만 사용
 }) {
+  const colors = useThemeColors();
+  const styles = useThemeStyles(baseStyles);
   const resolvedTitle = useMemo(() => {
     if (title) return title;
     if (variant === "create") return "카테고리 추가";
@@ -62,7 +65,7 @@ export default function CategoryHeader({
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   header: {
     height: 74,
     flexDirection: "row",
@@ -78,7 +81,7 @@ const styles = StyleSheet.create({
     alignItems: "flex-start",
     justifyContent: "center",
   },
-  headerTitle: {},
+  headerTitle: { color: colors.bk },
   rightSection: {
     width: 32,
     height: 32,

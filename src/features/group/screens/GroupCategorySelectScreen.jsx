@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -15,6 +16,7 @@ import colors from "../../../shared/styles/colors";
 import { useCategoriesQuery } from "../../todo/queries/category/useCategoriesQuery";
 
 export default function GroupCategorySelectScreen() {
+  const colors = useThemeColors();
   const navigation = useNavigation();
   const route = useRoute();
 
@@ -81,7 +83,7 @@ export default function GroupCategorySelectScreen() {
         }
         const group = createdGroupRef.current;
         await groupApi.updatePublicCategories({ groupId: group.groupId, categoryIds: selectedIds });
-        setNextNavigation({ name: "GroupCreateComplete", params: { groupId: group.groupId, groupCode: group.inviteCode, maxMemberCount: group.maxMemberCount } });
+        setNextNavigation({ name: "GroupCreateComplete", params: { groupId: group.groupId, groupCode: group.inviteCode, groupName: group.name, maxMemberCount: group.maxMemberCount } });
       } else if (mode === "join") {
         const group = await groupApi.joinGroup({ inviteCode: route.params.groupCode, categoryIds: selectedIds });
         setNextNavigation({ name: "GroupDetail", params: { groupId: group.groupId } });
@@ -119,11 +121,6 @@ export default function GroupCategorySelectScreen() {
           contentContainerStyle={{ paddingBottom: 24 }}
         >
           <View style={{ paddingHorizontal: 20, paddingTop: 4 }}>
-            {mode === "join" && route.params?.groupName ? (
-              <AppText variant="M600" style={{ marginBottom: 16 }}>
-                {route.params.groupName} 그룹에 공개할 카테고리를 선택해 주세요
-              </AppText>
-            ) : null}
             {query.isPending || query.isError ? (
               <GroupQueryState query={query} />
             ) : categories.length === 0 ? (

@@ -1,12 +1,11 @@
+import { useAppColorScheme as useColorScheme } from "../../../shared/styles/themePreference";
+import { useThemeColors } from "../../../shared/styles/theme";
 import React, { useMemo } from 'react';
-import { View, Image, useWindowDimensions } from 'react-native';
-import Svg, { Path, Circle } from 'react-native-svg';
+import {View, Image, useWindowDimensions} from "react-native";
+import Svg, { Path, Circle, Line } from 'react-native-svg';
 
 import AppText from '../../../shared/components/AppText';
-import CategoryBg from '../assets/svg/Category_bg.svg';
 import Tung from '../assets/png/Tung.png';
-import CategoryLine from '../assets/svg/Category_line.svg';
-import colors from '../../../shared/styles/colors';
 
 const TICKS = [100, 80, 60, 40, 20];
 
@@ -62,6 +61,8 @@ export default function ReportCategoryCard({ data = [] }) {
 
 // 바삭함 지수 Card
 function RateCard({ data }) {
+    const colors = useThemeColors();
+    const isDark = useColorScheme() === "dark";
     const isEmpty = !data.length;
 
     return (
@@ -75,7 +76,7 @@ function RateCard({ data }) {
                 </AppText>
             </View>
 
-            <View className="bg-wt rounded-2xl overflow-hidden" style={{ borderWidth: 1, borderColor: '#F2F2F2' }}>
+            <View className="bg-wt rounded-2xl overflow-hidden" style={{ borderWidth: 1, borderColor: colors.gr100, backgroundColor: isDark ? colors.gr : colors.wt }}>
                 {isEmpty ? <EmptyState /> : <BarChart data={data} />}
             </View>
         </View>
@@ -84,6 +85,8 @@ function RateCard({ data }) {
 
 // 바삭함 개수 Card
 function CountCard({ data }) {
+    const colors = useThemeColors();
+    const isDark = useColorScheme() === "dark";
     const isEmpty = !data.length;
 
     return (
@@ -110,7 +113,7 @@ function CountCard({ data }) {
                 </View>
             </View>
 
-            <View className="bg-wt rounded-2xl overflow-hidden" style={{ borderWidth: 1, borderColor: '#F2F2F2' }}>
+            <View className="bg-wt rounded-2xl overflow-hidden" style={{ borderWidth: 1, borderColor: colors.gr100, backgroundColor: isDark ? colors.gr : colors.wt }}>
                 {isEmpty ? <EmptyState /> : <LineChart data={data} />}
             </View>
         </View>
@@ -132,48 +135,34 @@ function EmptyState() {
 }
 
 // 공통 : 가로 격자 + y축
-function GridLayer() {
-    const { width } = useWindowDimensions();
-
-    const padX = 20;
-    const cardWidth = Math.min(390, width - padX * 2);
-    const plotLeft = 44;
-    const plotRightPadding = 20;
-    const bgW = Math.max(0, cardWidth - plotLeft - plotRightPadding);
-    const bgH = 240;
-
+function GridLayer({ count, cardWidth }) {
+    const colors = useThemeColors();
+    const plotWidth = cardWidth - 60;
     return (
         <>
-            <CategoryBg
-                width={bgW}
-                height={bgH}
-                style={{ position: 'absolute', bottom: 8, left: plotLeft, maxWidth: '100%' }}
-            />
-            <View className="absolute left-6 top-6 justify-between h-36">
-                {TICKS.map((v) => (
-                    <AppText key={v} variant="S500" className="text-gr500">
-                        {v}
-                    </AppText>
-                ))}
-            </View>
+            <Svg width={plotWidth} height={160} style={{ position: 'absolute', top: 28, left: 44 }}>
+                {TICKS.map(value => <Line key={value} x1={0} x2={plotWidth} y1={(100 - value) * 1.6} y2={(100 - value) * 1.6} stroke={colors.gr100} strokeDasharray="2 4" />)}
+                {Array.from({ length: count }, (_, i) => <Line key={i} x1={(i + 0.5) * plotWidth / count} x2={(i + 0.5) * plotWidth / count} y1={0} y2={160} stroke={colors.gr100} strokeDasharray="2 4" />)}
+            </Svg>
+            {TICKS.map(value => <AppText key={value} variant="S500" className="text-gr500" style={{ position: 'absolute', left: 16, top: 20 + (100 - value) * 1.6 }}>{value}</AppText>)}
         </>
     );
 }
 
 // 막대그래프
 function BarChart({ data }) {
-    const { width, height } = useWindowDimensions();
+    const { width } = useWindowDimensions();
 
     const padX = 20;
-    const cardWidth = Math.min(390, width - padX * 2);
+    const cardWidth = width - padX * 2 - 2;
 
     const plotLeft = 44;
     const plotRightPadding = 16;
-    const plotTop = 22;
+    const plotTop = 28;
     const plotHeight = 160;
 
-    const topPadding = 5;
-    const bottomPadding = 16;
+    const topPadding = 0;
+    const bottomPadding = 0;
     const usableHeight = plotHeight - topPadding - bottomPadding;
 
     const barW = 24;
@@ -186,8 +175,8 @@ function BarChart({ data }) {
   };
 
     return (
-        <View className="h-64" style={{ maxHeight: height * 0.45, width: cardWidth }}>
-            <GridLayer />
+        <View style={{ width: cardWidth, height: plotTop + plotHeight + 16 + 44 + 12 }}>
+            <GridLayer count={data.length} cardWidth={cardWidth} />
 
             <View
                 className="absolute flex-row"
@@ -204,7 +193,6 @@ function BarChart({ data }) {
 
                     return (
                         <View key={`${d.name}-${i}`} style={{ flex: 1, alignItems: 'center' }}>
-                            <CategoryLine width={barW} height={plotHeight} pointerEvents="none" />
                             <View
                                 className={barClass}
                                 style={{
@@ -222,12 +210,12 @@ function BarChart({ data }) {
             </View>
 
             <View
-                className="absolute flex-row bg-wt"
+                className="absolute flex-row"
                 style={{
                     height: 44,
                     left: plotLeft,
                     right: plotRightPadding,
-                    bottom: 12,
+                    top: plotTop + plotHeight + 16,
                     alignItems: 'center',
                     justifyContent: 'center',
                 }}
@@ -238,7 +226,7 @@ function BarChart({ data }) {
                             <AppText
                                 variant={allZeroSF ? 'S500' : d.isBestRate ? 'S700' : 'S500'}
                                 className={allZeroSF ? 'text-gr500' : d.isBestRate ? 'text-or' : 'text-gr500'}
-                                style={{ textAlign: 'center' }}
+                                style={{ textAlign: 'center', transform: [{ translateY: d.name.length <= 4 ? -8 : 0 }] }}
                             >
                                 {splitCategoryName(d.name)}
                             </AppText>
@@ -252,19 +240,20 @@ function BarChart({ data }) {
 
 // 꺾은선 그래프
 function LineChart({ data }) {
-    const { width, height } = useWindowDimensions();
+  const colors = useThemeColors();
+    const { width } = useWindowDimensions();
     const n = data.length;
 
     const padX = 20;
-    const cardWidth = Math.min(390, width - padX * 2);
+    const cardWidth = width - padX * 2 - 2;
 
     const plotLeft = 44;
     const plotRightPadding = 16;
-    const plotTop = 16;
+    const plotTop = 28;
     const plotHeight = 160;
 
-    const topPadding = 16;
-    const bottomPadding = 16;
+    const topPadding = 0;
+    const bottomPadding = 0;
     const usableHeight = plotHeight - topPadding - bottomPadding;
 
     const barW = 24;
@@ -309,8 +298,8 @@ function LineChart({ data }) {
     };
 
     return (
-        <View className="h-64" style={{ maxHeight: height * 0.45, width: cardWidth }}>
-            <GridLayer />
+        <View style={{ width: cardWidth, height: plotTop + plotHeight + 16 + 44 + 12 }}>
+            <GridLayer count={data.length} cardWidth={cardWidth} />
 
             <View
                 className="absolute"
@@ -321,14 +310,6 @@ function LineChart({ data }) {
                     height: plotHeight,
                 }}
             >
-                <View className="absolute inset-0 flex-row">
-                    {data.map((_, i) => (
-                        <View key={`grid-${i}`} style={{ flex: 1, alignItems: 'center' }}>
-                            <CategoryLine width={barW} height={plotHeight} pointerEvents="none" />
-                        </View>
-                    ))}
-                </View>
-
                 <MeasureWidth
                     render={(w) => {
                         const isSingle = n === 1;
@@ -375,19 +356,19 @@ function LineChart({ data }) {
             </View>
 
             <View
-                className="absolute flex-row bg-wt"
+                className="absolute flex-row"
                 style={{
                     height: 44,
                     left: plotLeft,
                     right: plotRightPadding,
-                    bottom: 10,
+                    top: plotTop + plotHeight + 16,
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
             >
                 {data.map((d, i) => (
                     <View key={`${d.name}-label2-${i}`} style={{ flex: 1, alignItems: 'center' }}>
-                        <AppText variant={labelVariant(d)} className={labelClass(d)} style={{ textAlign: 'center' }}>
+                        <AppText variant={labelVariant(d)} className={labelClass(d)} style={{ textAlign: 'center', transform: [{ translateY: d.name.length <= 4 ? -8 : 0 }] }}>
                             {splitCategoryName(d.name)}
                         </AppText>
                     </View>

@@ -1,3 +1,5 @@
+import useTodoLottie from "../../lib/useTodoLottie";
+import { useThemeColors } from "../../../../shared/styles/theme";
 import { getLottieKeyFromStatus } from "../../lib/characterPresentation";
 import React, {
   useCallback,
@@ -193,6 +195,7 @@ function pickRandomDifferent(list, prev, fallback = "") {
 }
 
 export default function HomeScreen({ navigation, route }) {
+  const colors = useThemeColors();
   const { open, close } = useModalStore();
 
   useWidgetSync();
@@ -311,6 +314,8 @@ export default function HomeScreen({ navigation, route }) {
     setBubbleText(pickRandom(pool, ""));
   }, [characterStatus?.status, characterUpdatedAt]);
 
+  const lottieSource = useTodoLottie(lottieKey);
+
   const todos = useMemo(() => {
     const arr = Array.isArray(rawTodos) ? rawTodos : [];
     return arr
@@ -407,7 +412,7 @@ export default function HomeScreen({ navigation, route }) {
                 <CharacterSkeleton />
               ) : TodoLottie[lottieKey] ? (
                 <LottieView
-                  source={TodoLottie[lottieKey]}
+                  source={lottieSource}
                   autoPlay
                   loop={false}
                   style={{
@@ -422,7 +427,7 @@ export default function HomeScreen({ navigation, route }) {
         </GestureDetector>
 
         <View className="mt-3">
-          <Dotted width="100%" height={1} preserveAspectRatio="none" />
+          <Dotted color={colors.gr100} width="100%" height={1} preserveAspectRatio="none" />
         </View>
       </>
     );
@@ -433,6 +438,8 @@ export default function HomeScreen({ navigation, route }) {
     isCharacterBusy,
     showSkeleton,
     lottieKey,
+    lottieSource,
+    colors,
   ]);
 
   if (isServerError) {
@@ -441,7 +448,7 @@ export default function HomeScreen({ navigation, route }) {
 
   return (
     <SafeAreaView className="flex-1 bg-wt" edges={["top"]}>
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle={colors.wt === "#212020" ? "light-content" : "dark-content"} backgroundColor={colors.wt} />
       {shouldInitNotifications && <FCMInitializer />}
 
       <View

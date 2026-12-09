@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React from "react";
 import Svg, { Line } from "react-native-svg";
 import colors from "../../../shared/styles/colors";
@@ -10,6 +11,7 @@ import colors from "../../../shared/styles/colors";
  * @prop {number} length - 방향에 따라 width 또는 height
  */
 export default function DottedDivider({ direction = "horizontal", length }) {
+  const colors = useThemeColors();
   const stroke = colors.gr200;
 
   if (direction === "vertical") {

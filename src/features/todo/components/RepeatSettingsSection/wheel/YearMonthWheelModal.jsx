@@ -1,3 +1,4 @@
+import { useThemeStyles } from "../../../../../shared/styles/theme";
 // src/shared/components/wheels/YearMonthWheelModal.jsx
 import React, {useCallback, useEffect, useMemo, useState} from "react";
 import {Modal, Pressable, View, Text, TouchableOpacity, StyleSheet} from "react-native";
@@ -40,6 +41,7 @@ export default function YearMonthWheelModal({
                                               title = "연월 이동",
                                               moveText = "이동하기",
                                             }) {
+  const styles = useThemeStyles(baseStyles);
   const baseYear = new Date().getFullYear();
 
   const available = useMemo(() => {
@@ -168,7 +170,7 @@ export default function YearMonthWheelModal({
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   backdrop: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: "rgba(0,0,0,0.45)",

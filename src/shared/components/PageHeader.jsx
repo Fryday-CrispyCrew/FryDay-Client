@@ -1,3 +1,4 @@
+import { useThemeColors } from "../styles/theme";
 import React from "react";
 import { View, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -16,6 +17,7 @@ export default function PageHeader({
   showBackButton = false,
   onBackPress,
 }) {
+  const colors = useThemeColors();
   const navigation = useNavigation();
 
   const handleBack = () => {

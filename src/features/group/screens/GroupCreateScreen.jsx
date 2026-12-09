@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React, { useMemo, useState } from "react";
 import {
   InteractionManager,
@@ -24,6 +25,7 @@ import characterLottie from "../assets/lottie/character.json";
 const GROUP_NAME_MAX = 10;
 
 export default function GroupCreateScreen() {
+  const colors = useThemeColors();
   const navigation = useNavigation();
   const { width } = useWindowDimensions();
   const openModal = useModalStore((s) => s.open);
@@ -83,7 +85,7 @@ export default function GroupCreateScreen() {
 
   const errorMessage = useMemo(() => {
     if (nameError === "tooLong") return `그룹명은 ${GROUP_NAME_MAX}자 이하로 입력해주세요`;
-    if (nameError === "whitespace") return "그룹 이름에는 공백을 입력할 수 없어요";
+    if (nameError === "whitespace") return "그룹 이름은 공백만으로 저장할 수 없어요";
     if (nameError === "invalid") return "그룹 이름에는 이모지를 사용할 수 없어요";
     if (nameError === "network") return "잠시 후 다시 시도해주세요";
     return "";
@@ -213,7 +215,7 @@ export default function GroupCreateScreen() {
               paddingHorizontal: 16,
               paddingVertical: 0,
               borderWidth: 1,
-              borderColor: isError ? "#F97316" : "#E5E7EB",
+              borderColor: isError ? colors.or : colors.gr100,
               justifyContent: "center",
             }}
           >

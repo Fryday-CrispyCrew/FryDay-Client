@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../../../shared/styles/theme";
 import React from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import RepeatRow from "./RepeatRow";
@@ -25,6 +26,7 @@ export default function RepeatCyclePanel({
   handleApplyRepeatCycle,
   onToggleOpenKey,
 }) {
+  const colors = useThemeColors();
   return (
     <View className="relative flex-1 pb-[68px]">
       <RepeatRow

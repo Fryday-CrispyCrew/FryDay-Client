@@ -1,3 +1,4 @@
+import { useThemeColors, resolveThemeColor } from "../../../../../shared/styles/theme";
 import React from "react";
 import { TouchableOpacity, View } from "react-native";
 import ChevronIcon from "../../../../../shared/components/ChevronIcon";
@@ -21,6 +22,7 @@ export default function EditToolsRow({
   disabled,
   selectedColor,
 }) {
+  const colors = useThemeColors();
   return (
     <View className="mt-4 mb-4 flex-row items-center justify-between">
       <View className="flex-row items-center gap-4">
@@ -49,18 +51,18 @@ export default function EditToolsRow({
         onPress={onSubmit}
         disabled={disabled}
         className={`ml-2 w-11 h-11 rounded-full items-center justify-center ${
-          disabled ? "bg-[#E4E4E4]" : ""
+          disabled ? "bg-gr200" : ""
         }`}
         style={
           !disabled
-            ? { backgroundColor: selectedColor || "#FF5B22" }
+            ? { backgroundColor: resolveThemeColor(selectedColor, colors) || colors.or }
             : null
         }
       >
         <ChevronIcon
           direction="right"
           size={24}
-          color={disabled ? colors.gr300 : "#FFFFFF"}
+          color={disabled ? colors.gr300 : colors.wt}
           strokeWidth={2.5}
         />
       </TouchableOpacity>

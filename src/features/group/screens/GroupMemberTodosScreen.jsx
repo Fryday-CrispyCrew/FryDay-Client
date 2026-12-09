@@ -1,6 +1,7 @@
-import useGroupEvents from "../hooks/useGroupEvents";
-import React, { useMemo, useState } from "react";
-import { RefreshControl, ScrollView, TouchableOpacity, View } from "react-native";
+import useTodoLottie from "../../todo/lib/useTodoLottie";
+import { useThemeColors } from "../../../shared/styles/theme";
+import React, { useEffect, useMemo, useState } from "react";
+import { Pressable, RefreshControl, ScrollView, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation, useRoute } from "@react-navigation/native";
 
@@ -15,6 +16,7 @@ import { getLottieKeyFromStatus } from "../../todo/lib/characterPresentation";
 import GroupQueryState from "../components/GroupQueryState";
 import { useGroupMemberTodosQuery } from "../queries/groupQueries";
 import { toPublicTodoSections } from "../lib/groupMemberTodos";
+import { pickGroupCharacterMessage } from "../lib/groupCharacterMessages";
 import colors from "../../../shared/styles/colors";
 
 /**
@@ -25,13 +27,13 @@ import colors from "../../../shared/styles/colors";
  * - Body: 캐릭터/그래픽 슬롯 + 말풍선 + 카테고리 섹션들 (읽기 전용)
  */
 export default function GroupMemberTodosScreen() {
+  const colors = useThemeColors();
   const navigation = useNavigation();
   const route = useRoute();
 
   const groupName = route?.params?.groupName ?? "";
   const memberName = route?.params?.memberName ?? "";
   const { groupId, memberId } = route.params ?? {};
-  useGroupEvents(groupId);
   const query = useGroupMemberTodosQuery(groupId, memberId);
   const publicSections = useMemo(
     () => toPublicTodoSections(query.data?.categories),
@@ -39,7 +41,13 @@ export default function GroupMemberTodosScreen() {
   );
   const characterStatus = query.data?.characterStatus;
   const lottieKey = getLottieKeyFromStatus(characterStatus?.status);
+  const lottieSource = useTodoLottie(lottieKey);
   const canShowData = query.isSuccess;
+  const [bubbleText, setBubbleText] = useState("");
+
+  useEffect(() => {
+    setBubbleText(pickGroupCharacterMessage(characterStatus?.status));
+  }, [groupId, memberId, characterStatus?.status, query.dataUpdatedAt]);
 
   return (
     <SafeAreaView className="flex-1 bg-wt" edges={["top"]}>
@@ -93,25 +101,27 @@ export default function GroupMemberTodosScreen() {
         {!canShowData ? <GroupQueryState query={query} /> : (
           <>
             <View className="w-full items-center justify-center pt-[13px]" style={{ height: 247 }}>
-              <HomeStyleBubble text={characterStatus?.description} />
-              <View
+              <HomeStyleBubble text={bubbleText} />
+              <Pressable
+                onPress={() => setBubbleText((previous) =>
+                  pickGroupCharacterMessage(characterStatus?.status, previous)
+                )}
+                accessibilityRole="button"
+                accessibilityLabel="튀김 말풍선 바꾸기"
                 className="relative w-[72%]"
                 style={{ aspectRatio: 1, maxHeight: "100%" }}
               >
                 {lottieKey && (
                   <LottieView
                     key={`${memberId}:${lottieKey}`}
-                    source={TodoLottie[lottieKey]}
+                    source={lottieSource}
                     autoPlay
                     loop={false}
                     style={{ position: "absolute", width: "100%", height: "100%" }}
                   />
                 )}
-              </View>
+              </Pressable>
             </View>
-            <AppText variant="S400" className="text-gr500">
-              {query.data?.date} 기준 공개된 할 일
-            </AppText>
         {/* 상단 가로 점선 */}
         <View className="mt-3">
           <StretchDottedH />
@@ -122,8 +132,8 @@ export default function GroupMemberTodosScreen() {
           <AppText variant="M500" className="text-gr500" style={{ paddingVertical: 24 }}>
             공개된 카테고리가 없어요
           </AppText>
-        ) : publicSections.map((section) => (
-          <CategorySection key={`${memberId}:${section.categoryId}`} section={section} />
+        ) : publicSections.map((section, index) => (
+          <CategorySection key={`${memberId}:${section.categoryId}`} section={section} isFirst={index === 0} />
         ))}
 
         {/* 하단 가로 점선 */}
@@ -175,12 +185,13 @@ function HomeStyleBubble({ text }) {
  * 카테고리 헤더 (컬러 pill) + 투두 리스트.
  * 남의 투두라 disabled 체크박스만 (탭 불가).
  */
-function CategorySection({ section }) {
+function CategorySection({ section, isFirst }) {
+  const colors = useThemeColors();
   const [open, setOpen] = useState(true);
   const color = section?.color ?? colors.or;
 
   return (
-    <View style={{ paddingVertical: 16 }}>
+    <View style={{ paddingTop: isFirst ? 18 : 24 }}>
       {/* 헤더 pill */}
       <TouchableOpacity
         activeOpacity={0.8}
@@ -189,10 +200,12 @@ function CategorySection({ section }) {
           alignSelf: "flex-start",
           flexDirection: "row",
           alignItems: "center",
-          gap: 6,
-          paddingHorizontal: 14,
+          gap: 4,
+          paddingHorizontal: 10,
           paddingVertical: 6,
-          borderRadius: 999,
+          borderRadius: 24,
+          borderWidth: 1,
+          borderColor: color,
           backgroundColor: color,
         }}
       >
@@ -208,13 +221,8 @@ function CategorySection({ section }) {
       </TouchableOpacity>
 
       {/* 투두 리스트 (read-only) */}
-      {open ? (
-        <View style={{ marginTop: 12 }}>
-          {section.todos.length === 0 && (
-            <AppText variant="M500" className="text-gr500" style={{ paddingVertical: 12 }}>
-              오늘 등록된 할 일이 없어요
-            </AppText>
-          )}
+      {open && section.todos.length > 0 ? (
+        <View style={{ marginTop: 8 }}>
           {section.todos.map((todo) => (
             <ReadOnlyTodoRow key={todo.id} todo={todo} color={color} />
           ))}
@@ -228,6 +236,7 @@ function CategorySection({ section }) {
  * 읽기 전용 투두 한 줄. 체크박스는 시각적 표시만 (탭 불가).
  */
 function ReadOnlyTodoRow({ todo, color }) {
+  const colors = useThemeColors();
   return (
     <View
       style={{
@@ -243,7 +252,7 @@ function ReadOnlyTodoRow({ todo, color }) {
       {todo.done ? (
         <TodoRadioOnIcon width={24} height={24} color={color} />
       ) : (
-        <TodoRadioOffIcon width={24} height={24} />
+        <TodoRadioOffIcon color={colors.gr200} width={24} height={24} />
       )}
     </View>
   );

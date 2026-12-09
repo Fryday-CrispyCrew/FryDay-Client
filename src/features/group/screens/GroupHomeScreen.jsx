@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../../shared/styles/theme";
 import React from "react";
 import { useGroupsQuery } from "../queries/groupQueries";
 import GroupQueryState from "../components/GroupQueryState";
@@ -13,6 +14,7 @@ import GroupHomeList from "../components/GroupHomeList";
 import colors from "../../../shared/styles/colors";
 
 export default function GroupHomeScreen() {
+  const colors = useThemeColors();
   const navigation = useNavigation();
 
   const query = useGroupsQuery();
@@ -74,7 +76,7 @@ export default function GroupHomeScreen() {
         </View>
 
         <View style={{ marginTop: 24, paddingHorizontal: 20 }}>
-          <Dotted width="100%" height={1} preserveAspectRatio="none" />
+          <Dotted color={colors.gr100} width="100%" height={1} preserveAspectRatio="none" />
         </View>
 
         {query.isPending || query.isError ? (
