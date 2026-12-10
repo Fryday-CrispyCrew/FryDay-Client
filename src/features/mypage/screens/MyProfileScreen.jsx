@@ -126,7 +126,7 @@ export default function MyProfileScreen() {
           <MenuDivider />
           <MyPageMenu menuTitle="자주 묻는 질문" to="Qna" />
           <MenuDivider visible={isDark} />
-          <MyPageMenu menuTitle="버전 정보" rightText="v1.3.1" hideArrow />
+          <MyPageMenu menuTitle="버전 정보" rightText="v1.3.2" hideArrow />
         </View>
       </View>
     </SafeAreaView>
