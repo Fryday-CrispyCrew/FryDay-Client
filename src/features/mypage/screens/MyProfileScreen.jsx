@@ -10,8 +10,22 @@ import Banner from "../../../shared/components/Banner";
 import CharaterImage from "../assets/png/mypage_icon.png";
 import AccountReportCard from "../components/AccountReportCard";
 import { getReport } from "../../report/api/reportApi";
+import { useThemeColors } from "../../../shared/styles/theme";
+import { useAppColorScheme } from "../../../shared/styles/themePreference";
+
+function MenuDivider({ visible = true }) {
+  const colors = useThemeColors();
+  return (
+    <View style={{ height: 0 }}>
+      {visible && (
+        <View style={{ position: "absolute", top: -1, left: 0, right: 0, height: 1, backgroundColor: colors.gr100 }} />
+      )}
+    </View>
+  );
+}
 
 export default function MyProfileScreen() {
+  const isDark = useAppColorScheme() === "dark";
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
 
@@ -103,12 +117,17 @@ export default function MyProfileScreen() {
           <Banner />
         </View>
 
-        <MyPageMenu showDivider menuTitle="공지 사항" to="Notice" />
-        {/*<MyPageMenu menuTitle="계정 설정" to="EditProfile" />*/}
-        <MyPageMenu showDivider menuTitle="환경 설정" to="Alarm" />
-        <MyPageMenu showDivider menuTitle="이용 약관" to="Use" />
-        <MyPageMenu menuTitle="자주 묻는 질문" to="Qna" />
-        <MyPageMenu menuTitle="버전 정보" rightText="v1.3.1" hideArrow />
+        <View style={{ gap: 4 }}>
+          <MyPageMenu menuTitle="공지 사항" to="Notice" />
+          <MenuDivider />
+          <MyPageMenu menuTitle="환경 설정" to="Alarm" />
+          <MenuDivider />
+          <MyPageMenu menuTitle="이용 약관" to="Use" />
+          <MenuDivider />
+          <MyPageMenu menuTitle="자주 묻는 질문" to="Qna" />
+          <MenuDivider visible={isDark} />
+          <MyPageMenu menuTitle="버전 정보" rightText="v1.3.1" hideArrow />
+        </View>
       </View>
     </SafeAreaView>
   );

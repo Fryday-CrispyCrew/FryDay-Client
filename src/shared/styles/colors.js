@@ -33,7 +33,7 @@ module.exports = {
   wt: "#FAFAFA",
 
   // Transparency
-  bk25: "rgba(40, 36, 36, 0.25)",
+  bk25: "rgba(20, 19, 18, 0.25)",
   bk50: "rgba(40, 36, 36, 0.5)",
   bk75: "rgba(40, 36, 36, 0.75)",
   wt25: "rgba(250, 250, 250, 0.25)",
