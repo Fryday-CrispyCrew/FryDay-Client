@@ -2,7 +2,6 @@ import { useThemeColors } from "../../../shared/styles/theme";
 import { TouchableOpacity, View } from "react-native";
 import AppText from "../../../shared/components/AppText";
 import { useNavigation } from "@react-navigation/native";
-import colors from "../../../shared/styles/colors";
 import ChevronIcon from "../../../shared/components/ChevronIcon";
 import React from "react";
 
@@ -12,7 +11,6 @@ export default function MyPageMenu({
                                        onPress,
                                        rightText,
                                        hideArrow = false,
-                                       showDivider = false,
                                    }) {
   const colors = useThemeColors();
     const navigation = useNavigation();
@@ -29,7 +27,6 @@ export default function MyPageMenu({
             onPress={handlePress}
             activeOpacity={0.5}
             disabled={disabled}
-            style={showDivider ? { borderBottomWidth: 1, borderBottomColor: colors.gr100 } : undefined}
         >
             <View className="h-12 py-3 flex-row justify-between items-center">
                 <AppText variant="L500" className="text-gr700">
@@ -38,7 +35,7 @@ export default function MyPageMenu({
 
                 <View className="flex-row items-center">
                     {rightText ? (
-                        <AppText variant="L500" className="text-gr700">
+                        <AppText variant="M500" className="text-gr700" style={{ lineHeight: 18 }}>
                             {rightText}
                         </AppText>
                     ) : null}

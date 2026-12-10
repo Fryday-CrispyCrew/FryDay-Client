@@ -1,10 +1,12 @@
+import * as NavigationBar from "expo-navigation-bar";
+import { useAppColorScheme } from "../shared/styles/themePreference";
 import { initializeThemePreference } from "../shared/styles/themePreference";
 import { vars } from "nativewind";
 import { useThemeColors, themeVariables } from "../shared/styles/theme";
 import { queueGroupNotification, flushGroupNotification, queueGroupTarget } from "../notifications/lib/groupNotificationNavigation";
 // src/app/AppProviders.js
 import React, {useEffect, useState} from "react";
-import {AppState, Linking} from "react-native";
+import {AppState, Linking, View, Platform} from "react-native";
 import {parseInviteCode} from "../features/group/lib/groupInviteLink";
 import NetInfo from "@react-native-community/netinfo";
 import {NavigationContainer, DefaultTheme} from "@react-navigation/native";
@@ -30,11 +32,23 @@ import {logNotificationClick} from "../notifications/lib/logNotificationClick";
 
 export default function AppProviders({children}) {
   const colors = useThemeColors();
+  const isDark = useAppColorScheme() === "dark";
+  useEffect(() => {
+    if (Platform.OS !== "android") return;
+    const syncNavigationBar = () => {
+      void NavigationBar.setButtonStyleAsync(isDark ? "light" : "dark").catch(() => {});
+    };
+    syncNavigationBar();
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "active") syncNavigationBar();
+    });
+    return () => subscription.remove();
+  }, [isDark]);
   const [themeReady, setThemeReady] = useState(false);
   useEffect(() => {
     initializeThemePreference().catch(() => {}).finally(() => setThemeReady(true));
   }, []);
-  const navigationTheme = { ...DefaultTheme, colors: { ...DefaultTheme.colors, background: colors.wt, card: colors.wt, text: colors.bk, border: colors.gr100, primary: colors.or } };
+  const navigationTheme = { ...DefaultTheme, dark: isDark, colors: { ...DefaultTheme.colors, background: colors.wt, card: colors.wt, text: colors.bk, border: colors.gr100, primary: colors.or } };
   const [fontsLoaded] = useFonts({
     "Pretendard-Regular": require("../shared/assets/fonts/Pretendard-Regular.otf"),
     "Pretendard-Medium": require("../shared/assets/fonts/Pretendard-Medium.otf"),
@@ -99,7 +113,8 @@ export default function AppProviders({children}) {
   }
 
   return (
-    <GestureHandlerRootView style={[{flex: 1, backgroundColor: colors.wt}, vars(themeVariables(colors))]}>
+    <GestureHandlerRootView style={{flex: 1, backgroundColor: colors.wt}}>
+      <View style={[{flex: 1, backgroundColor: colors.wt}, vars(themeVariables(colors))]}>
       <ReducedMotionConfig mode={ReduceMotion.Never} />
       {/* ⭐ 제일 바깥 */}
       <SafeAreaProvider>
@@ -112,6 +127,7 @@ export default function AppProviders({children}) {
           </QueryClientProvider>
         </BottomSheetModalProvider>
       </SafeAreaProvider>
+      </View>
     </GestureHandlerRootView>
   );
 }

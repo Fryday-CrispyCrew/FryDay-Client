@@ -3,7 +3,7 @@
     "name": "FryDay",
     "slug": "FryDay",
     "scheme": "fryday",
-    "version": "1.3.1",
+    "version": "1.3.2",
     "orientation": "portrait",
     "icon": "./assets/fryday-icon.png",
     "userInterfaceStyle": "automatic",
@@ -176,12 +176,15 @@
       "@bacons/apple-targets",
       ["react-native-share", {}]
     ],
-    "runtimeVersion": "1.3.1",
+    "runtimeVersion": "1.3.2",
     "owner": "frydayapp",
     "extra": {
       "eas": {
         "projectId": "b09394fd-f3d2-47a7-8e21-5defac5e7c27"
       }
+    },
+    "androidNavigationBar": {
+      "enforceContrast": false
     }
   }
 }
